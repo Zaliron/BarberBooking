@@ -1,0 +1,24 @@
+# Сборка .NET
+bin/
+obj/
+dist/
+
+# macOS
+.DS_Store
+
+# Готовое приложение собирается scripts/build-macos.sh
+BarberBooking.app/
+
+# Пользовательские данные и резервные копии
+*.bak
+*.user
+*.dump
+backup/
+
+# Материалы преподавателя и архивы
+Доп материалы/
+*.rar
+
+# Excel-выгрузки (кроме примеров в документации)
+*.xlsx
+!docs/examples/*.xlsx

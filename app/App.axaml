@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:inf="using:BarberBooking.Infrastructure"
+             x:Class="BarberBooking.App"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://BarberBooking/Styles/Palette.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <inf:StatusToBrushConverter x:Key="StatusFg" />
+      <inf:StatusToBackgroundConverter x:Key="StatusBg" />
+      <inf:ActiveToBrushConverter x:Key="ActiveFg" />
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://BarberBooking/Styles/Theme.axaml" />
+  </Application.Styles>
+</Application>

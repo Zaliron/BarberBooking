@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>BarberBooking</AssemblyName>
+    <RootNamespace>BarberBooking</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>BarberBooking</Authors>
+    <Company>BarberBooking</Company>
+    <Product>BarberBooking</Product>
+    <Description>Сервис онлайн-записи в барбершоп (Avalonia UI + PostgreSQL)</Description>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Desktop" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.2.3" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="11.2.3" />
+    <PackageReference Include="Npgsql" Version="8.0.6" />
+    <PackageReference Include="ClosedXML" Version="0.104.2" />
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="../database/01_create.sql" LogicalName="BarberBooking.Sql.01_create.sql" />
+    <EmbeddedResource Include="../database/02_seed.sql" LogicalName="BarberBooking.Sql.02_seed.sql" />
+  </ItemGroup>
+
+</Project>

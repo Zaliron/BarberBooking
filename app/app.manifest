@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationManifest xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="BarberBooking" />
+</ApplicationManifest>

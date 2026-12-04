@@ -1,0 +1,73 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.Views.Dialogs.AppointmentEditorWindow"
+        Title="Запись на приём" Width="660" Height="760"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Border Padding="28">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock x:Name="HeaderText" Classes="h1" Text="Новая запись" />
+        <TextBlock x:Name="SubtitleText" Classes="muted"
+                   Text="Выберите клиента, барбера, услугу и свободное время" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,20,0,12">
+        <StackPanel Spacing="14">
+          <StackPanel x:Name="ClientPanel" Spacing="6">
+            <TextBlock Classes="label" Text="КЛИЕНТ" />
+            <ComboBox x:Name="ClientBox" HorizontalAlignment="Stretch" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="БАРБЕР" />
+              <ComboBox x:Name="BarberBox" HorizontalAlignment="Stretch"
+                        SelectionChanged="OnBarberChanged" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="УСЛУГА" />
+              <ComboBox x:Name="ServiceBox" HorizontalAlignment="Stretch"
+                        SelectionChanged="OnServiceChanged" />
+            </StackPanel>
+          </Grid>
+
+          <TextBlock x:Name="ServiceInfoText" Classes="muted" FontSize="12" />
+
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ДАТА" />
+              <DatePicker x:Name="DateBox" HorizontalAlignment="Stretch" DayFormat="dd" MonthFormat="MM" YearFormat="yyyy" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="СВОБОДНОЕ ВРЕМЯ" />
+              <ComboBox x:Name="TimeBox" HorizontalAlignment="Stretch" />
+            </StackPanel>
+          </Grid>
+
+          <TextBlock x:Name="SlotsHint" Classes="muted" FontSize="12" IsVisible="False"
+                     Text="На выбранную дату свободных слотов нет — выберите другую дату или барбера." />
+
+          <StackPanel x:Name="StatusPanel" Spacing="6">
+            <TextBlock Classes="label" Text="СТАТУС ЗАПИСИ" />
+            <ComboBox x:Name="StatusBox" HorizontalAlignment="Stretch" />
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="КОММЕНТАРИЙ" />
+            <TextBox x:Name="CommentBox" AcceptsReturn="True" Height="76" MaxLength="300"
+                     TextWrapping="Wrap" Watermark="Пожелания клиента, особенности записи…" />
+          </StackPanel>
+
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Click="OnCancelClick" />
+        <Button x:Name="SaveButton" Content="Сохранить" Click="OnSaveClick" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

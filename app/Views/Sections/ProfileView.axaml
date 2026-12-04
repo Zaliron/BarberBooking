@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.ProfileView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="16" MaxWidth="820" HorizontalAlignment="Left">
+      <Border x:Name="MessagePanel" Classes="successPanel" IsVisible="False">
+        <TextBlock x:Name="MessageText" FontSize="13" TextWrapping="Wrap" />
+      </Border>
+
+      <Border Classes="card">
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <Border Width="64" Height="64" CornerRadius="32" Background="{DynamicResource GoldBrush}">
+            <TextBlock x:Name="AvatarText" FontSize="24" FontWeight="Bold"
+                       Foreground="{DynamicResource InkBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel Grid.Column="1" Margin="18,0,0,0" VerticalAlignment="Center" Spacing="3">
+            <TextBlock x:Name="NameText" Classes="h2" />
+            <TextBlock x:Name="RoleText" Classes="muted" />
+            <TextBlock x:Name="LoginText" FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+          <Border Grid.Column="2" CornerRadius="6" Padding="10,4" Background="#12281C"
+                  VerticalAlignment="Center">
+            <TextBlock x:Name="StatusText" FontSize="12" Foreground="{DynamicResource SuccessBrush}" />
+          </Border>
+        </Grid>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="Личные данные" />
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ФИО" />
+              <TextBox x:Name="FullNameBox" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ТЕЛЕФОН" />
+              <TextBox x:Name="PhoneBox" Watermark="+7 900 123-45-67" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ЭЛЕКТРОННАЯ ПОЧТА" />
+            <TextBox x:Name="EmailBox" Watermark="client@example.com" />
+          </StackPanel>
+          <Button Content="Сохранить данные" HorizontalAlignment="Left" Click="OnSaveProfileClick" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="Смена пароля" />
+          <TextBlock Classes="muted"
+                     Text="Пароли хранятся в виде PBKDF2-SHA256 хеша с индивидуальной солью." />
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ТЕКУЩИЙ ПАРОЛЬ" />
+            <TextBox x:Name="CurrentPasswordBox" PasswordChar="●" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="НОВЫЙ ПАРОЛЬ" />
+              <TextBox x:Name="NewPasswordBox" PasswordChar="●" Watermark="Минимум 8 символов" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ПОВТОРИТЕ ПАРОЛЬ" />
+              <TextBox x:Name="ConfirmPasswordBox" PasswordChar="●" />
+            </StackPanel>
+          </Grid>
+          <Button Classes="secondary" Content="Сменить пароль" HorizontalAlignment="Left"
+                  Click="OnChangePasswordClick" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h3" Text="Безопасность" />
+          <TextBlock Classes="muted" TextWrapping="Wrap" LineHeight="20"
+                     Text="Приложение использует параметризованные SQL-запросы, проверку ролей на уровне сервисов и ограничения базы данных. Пароли не хранятся в открытом виде." />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

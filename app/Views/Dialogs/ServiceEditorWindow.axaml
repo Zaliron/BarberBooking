@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.Views.Dialogs.ServiceEditorWindow"
+        Title="Услуга" Width="540" Height="660"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Border Padding="28">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock x:Name="HeaderText" Classes="h1" Text="Новая услуга" />
+        <TextBlock Classes="muted" Text="Цена и длительность используются при записи клиента" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" Margin="0,20,0,12" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="НАЗВАНИЕ" />
+            <TextBox x:Name="NameBox" Watermark="Мужская стрижка" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ОПИСАНИЕ" />
+            <TextBox x:Name="DescriptionBox" AcceptsReturn="True" Height="80" TextWrapping="Wrap"
+                     MaxLength="300" Watermark="Что входит в услугу…" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ЦЕНА, ₽" />
+              <TextBox x:Name="PriceBox" Watermark="1500" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ДЛИТЕЛЬНОСТЬ, МИН" />
+              <TextBox x:Name="DurationBox" Watermark="60" />
+            </StackPanel>
+          </Grid>
+          <CheckBox x:Name="ActiveCheck" Content="Услуга доступна для записи" IsChecked="True" />
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Click="OnCancelClick" />
+        <Button x:Name="SaveButton" Content="Сохранить" Click="OnSaveClick" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

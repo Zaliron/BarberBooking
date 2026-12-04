@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.DashboardView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="16">
+      <Grid ColumnDefinitions="*,*,*,*">
+        <Border Classes="statCard" Margin="0,0,8,0">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="Label1" Classes="statLabel" Text="ЗАПИСИ СЕГОДНЯ" />
+            <TextBlock x:Name="Value1" Classes="statValue" Text="0" />
+            <TextBlock x:Name="Hint1" Classes="muted" FontSize="11" Text="—" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="statCard" Margin="8,0,8,0">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="Label2" Classes="statLabel" Text="ВЫРУЧКА СЕГОДНЯ" />
+            <TextBlock x:Name="Value2" Classes="statValue" Text="0 ₽" />
+            <TextBlock x:Name="Hint2" Classes="muted" FontSize="11" Text="—" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="2" Classes="statCard" Margin="8,0,8,0">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="Label3" Classes="statLabel" Text="ОЖИДАЮТ" />
+            <TextBlock x:Name="Value3" Classes="statValue" Text="0" />
+            <TextBlock x:Name="Hint3" Classes="muted" FontSize="11" Text="—" />
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="3" Classes="statCard" Margin="8,0,0,0">
+          <StackPanel Spacing="6">
+            <TextBlock x:Name="Label4" Classes="statLabel" Text="КЛИЕНТОВ" />
+            <TextBlock x:Name="Value4" Classes="statValue" Text="0" />
+            <TextBlock x:Name="Hint4" Classes="muted" FontSize="11" Text="—" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <Grid ColumnDefinitions="2.1*,*">
+        <Border Classes="card" Margin="0,0,8,0">
+          <StackPanel Spacing="12">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="h2" Text="Ближайшие записи" VerticalAlignment="Center" />
+              <Button Grid.Column="1" Classes="link" Content="Все записи →"
+                      Click="OnAllAppointmentsClick" />
+            </Grid>
+            <DataGrid x:Name="UpcomingGrid" Height="322" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserSortColumns="False" SelectionMode="Single">
+              <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Когда" Width="130">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="{Binding DateText}" FontSize="13" />
+                        <TextBlock Text="{Binding TimeText}" FontSize="11"
+                                   Foreground="{DynamicResource MutedBrush}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="*" />
+                <DataGridTextColumn Header="Барбер" Binding="{Binding BarberName}" Width="*" />
+                <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="1.4*" />
+                <DataGridTemplateColumn Header="Статус" Width="132">
+                  <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                      <Border CornerRadius="6" Padding="8,3" HorizontalAlignment="Left"
+                              Background="{Binding Status, Converter={StaticResource StatusBg}}">
+                        <TextBlock Text="{Binding Status}" FontSize="12"
+                                   Foreground="{Binding Status, Converter={StaticResource StatusFg}}" />
+                      </Border>
+                    </DataTemplate>
+                  </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+              </DataGrid.Columns>
+            </DataGrid>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Classes="card" Margin="8,0,0,0">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="Быстрые действия" />
+            <Button Content="+ Новая запись" HorizontalAlignment="Stretch"
+                    Click="OnNewAppointmentClick" />
+            <Button Classes="secondary" Content="Все записи" HorizontalAlignment="Stretch"
+                    Click="OnAllAppointmentsClick" />
+            <Button Classes="secondary" Content="Обновить данные" HorizontalAlignment="Stretch"
+                    Click="OnRefreshClick" />
+            <Border Classes="divider" Margin="0,8,0,4" />
+            <TextBlock Classes="label" Text="ИТОГИ" />
+            <TextBlock x:Name="SummaryText" Classes="muted" TextWrapping="Wrap" LineHeight="21" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

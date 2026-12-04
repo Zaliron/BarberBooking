@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.AppointmentsView">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Classes="card" Padding="16" Margin="0,0,0,14">
+      <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBox x:Name="SearchBox" Watermark="Поиск: клиент, барбер, услуга, телефон…"
+                   TextChanged="OnSearchChanged" />
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" Margin="12,0,0,0">
+            <Button x:Name="CreateButton" Content="+ Новая запись" Click="OnCreateClick" />
+            <Button Classes="secondary" Content="Экспорт в Excel" Click="OnExportClick" />
+            <Button Classes="secondary" Content="Отчёт PDF" Click="OnExportPdfClick" />
+          </StackPanel>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*">
+          <ComboBox x:Name="StatusFilter" Width="162" Margin="0,0,8,0"
+                    SelectionChanged="OnSelectionFilterChanged" />
+          <ComboBox x:Name="BarberFilter" Grid.Column="1" Width="190" Margin="0,0,8,0"
+                    SelectionChanged="OnSelectionFilterChanged" />
+          <ComboBox x:Name="SortBox" Grid.Column="2" Width="190" Margin="0,0,8,0"
+                    SelectionChanged="OnSelectionFilterChanged" />
+          <CheckBox x:Name="DateCheck" Grid.Column="3" Content="На дату" Margin="0,0,8,0"
+                    Click="OnDateCheckClick" VerticalAlignment="Center" />
+          <DatePicker x:Name="DateFilter" Grid.Column="4" Width="170" IsEnabled="False" DayFormat="dd" MonthFormat="MM" YearFormat="yyyy"
+                      Margin="0,0,8,0" />
+          <CheckBox x:Name="PastCheck" Grid.Column="5" Content="Прошедшие"
+                    Click="OnCheckboxFilterChanged" VerticalAlignment="Center" />
+          <Button Grid.Column="6" Classes="link" Content="Сбросить фильтры"
+                  HorizontalAlignment="Right" VerticalAlignment="Center"
+                  Click="OnResetClick" />
+        </Grid>
+      </StackPanel>
+    </Border>
+
+    <Border Grid.Row="1" Classes="card" Padding="0" ClipToBounds="True">
+      <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True"
+                CanUserSortColumns="False" SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="56" />
+          <DataGridTemplateColumn Header="Дата и время" Width="142">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="{Binding DateText}" FontSize="13" />
+                  <TextBlock Text="{Binding TimeText}" FontSize="11"
+                             Foreground="{DynamicResource MutedBrush}" />
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTemplateColumn Header="Клиент" Width="2*">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                  <TextBlock Text="{Binding ClientName}" FontSize="13"
+                             TextTrimming="CharacterEllipsis" />
+                  <TextBlock Text="{Binding ClientPhoneText}" FontSize="11"
+                             Foreground="{DynamicResource MutedBrush}" />
+                </StackPanel>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Барбер" Binding="{Binding BarberName}" Width="158" />
+          <DataGridTextColumn Header="Услуга" Binding="{Binding ServiceName}" Width="2*" />
+          <DataGridTextColumn Header="Цена" Binding="{Binding PriceText}" Width="92" />
+          <DataGridTemplateColumn Header="Статус" Width="132">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <Border CornerRadius="6" Padding="8,3" HorizontalAlignment="Left"
+                        Background="{Binding Status, Converter={StaticResource StatusBg}}">
+                  <TextBlock Text="{Binding Status}" FontSize="12"
+                             Foreground="{Binding Status, Converter={StaticResource StatusFg}}" />
+                </Border>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Комментарий" Binding="{Binding CommentText}" Width="1.4*" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+      <TextBlock x:Name="SummaryText" Classes="muted" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button x:Name="EditButton" Classes="secondary small" Content="Изменить"
+                Click="OnEditClick" />
+        <Button x:Name="CancelButton" Classes="secondary small" Content="Отменить"
+                Click="OnCancelClick" />
+        <Button x:Name="DeleteButton" Classes="danger small" Content="Удалить"
+                Click="OnDeleteClick" />
+        <Button Classes="ghost small" Content="Обновить" Click="OnRefreshClick" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

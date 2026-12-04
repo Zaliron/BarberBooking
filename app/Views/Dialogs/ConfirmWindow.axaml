@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.Views.Dialogs.ConfirmWindow"
+        Title="Подтверждение" Width="480" SizeToContent="Height"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Border Padding="28">
+    <StackPanel Spacing="16">
+      <TextBlock x:Name="HeaderText" Classes="h2" />
+      <TextBlock x:Name="MessageText" TextWrapping="Wrap" LineHeight="21"
+                 Foreground="{DynamicResource MutedBrush}" />
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Click="OnCancelClick" />
+        <Button x:Name="ConfirmButton" Classes="danger" Content="Подтвердить"
+                Click="OnConfirmClick" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

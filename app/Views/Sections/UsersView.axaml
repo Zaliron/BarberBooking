@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.UsersView">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Border Classes="card" Padding="16" Margin="0,0,0,14">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <TextBox x:Name="SearchBox" Width="300" Watermark="Поиск: логин, ФИО, телефон…"
+                   TextChanged="OnSearchChanged" />
+          <ComboBox x:Name="RoleFilter" Width="190" SelectionChanged="OnRoleFilterChanged" />
+          <ComboBox x:Name="SortBox" Width="210" SelectionChanged="OnSortChanged" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <Button Content="+ Добавить пользователя" Click="OnCreateClick" />
+          <Button Classes="secondary" Content="Обновить" Click="OnRefreshClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Classes="card" Padding="0" ClipToBounds="True">
+      <DataGrid x:Name="Grid" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="150" />
+          <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+          <DataGridTextColumn Header="Телефон" Binding="{Binding PhoneText}" Width="160" />
+          <DataGridTextColumn Header="Роль" Binding="{Binding RoleName}" Width="140" />
+          <DataGridTextColumn Header="Записей" Binding="{Binding AppointmentCount}" Width="92" />
+          <DataGridTemplateColumn Header="Статус" Width="132">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <Border CornerRadius="6" Padding="8,3" HorizontalAlignment="Left"
+                        Background="#1B1B22">
+                  <TextBlock Text="{Binding ActiveText}" FontSize="12"
+                             Foreground="{Binding IsActive, Converter={StaticResource ActiveFg}}" />
+                </Border>
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Создан" Binding="{Binding CreatedText}" Width="110" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,12,0,0">
+      <TextBlock x:Name="SummaryText" Classes="muted" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+        <Button Classes="secondary small" Content="Изменить" Click="OnEditClick" />
+        <Button Classes="secondary small" Content="Сбросить пароль"
+                Click="OnResetPasswordClick" />
+        <Button Classes="danger small" Content="Удалить" Click="OnDeleteClick" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.Views.Dialogs.UserEditorWindow"
+        Title="Пользователь" Width="560" Height="760"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Border Padding="28">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock x:Name="HeaderText" Classes="h1" Text="Новый пользователь" />
+        <TextBlock Classes="muted" Text="Учётная запись и права доступа" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" Margin="0,20,0,12" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ЛОГИН" />
+            <TextBox x:Name="LoginBox" Watermark="ivan.petrov" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ФИО" />
+            <TextBox x:Name="FullNameBox" Watermark="Иван Петров" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ТЕЛЕФОН" />
+              <TextBox x:Name="PhoneBox" Watermark="+7 900 123-45-67" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ЭЛЕКТРОННАЯ ПОЧТА" />
+              <TextBox x:Name="EmailBox" Watermark="client@example.com" />
+            </StackPanel>
+          </Grid>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="РОЛЬ" />
+            <ComboBox x:Name="RoleBox" HorizontalAlignment="Stretch" />
+          </StackPanel>
+          <StackPanel x:Name="PasswordPanel" Spacing="6">
+            <TextBlock Classes="label" Text="ПАРОЛЬ" />
+            <TextBox x:Name="PasswordBox" PasswordChar="●" Watermark="Минимум 8 символов" />
+          </StackPanel>
+          <CheckBox x:Name="ActiveCheck" Content="Учётная запись активна" IsChecked="True" />
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Click="OnCancelClick" />
+        <Button x:Name="SaveButton" Content="Создать" Click="OnSaveClick" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

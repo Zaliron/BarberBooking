@@ -1,0 +1,44 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.Views.Dialogs.BarberEditorWindow"
+        Title="Барбер" Width="540" Height="620"
+        CanResize="False" WindowStartupLocation="CenterOwner">
+  <Border Padding="28">
+    <Grid RowDefinitions="Auto,*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock x:Name="HeaderText" Classes="h1" Text="Новый барбер" />
+        <TextBlock Classes="muted" Text="Данные мастера отображаются в расписании записей" />
+      </StackPanel>
+
+      <ScrollViewer Grid.Row="1" Margin="0,20,0,12" VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ФИО" />
+            <TextBox x:Name="FullNameBox" Watermark="Александр Волков" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ТЕЛЕФОН" />
+            <TextBox x:Name="PhoneBox" Watermark="+7 900 123-45-67" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="СПЕЦИАЛИЗАЦИЯ" />
+            <TextBox x:Name="SpecializationBox" Watermark="Фейд, классические стрижки" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="СТАЖ, ЛЕТ" />
+            <TextBox x:Name="ExperienceBox" Watermark="5" />
+          </StackPanel>
+          <CheckBox x:Name="ActiveCheck" Content="Барбер принимает записи" IsChecked="True" />
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+        <Button Classes="ghost" Content="Отмена" Click="OnCancelClick" />
+        <Button x:Name="SaveButton" Content="Сохранить" Click="OnSaveClick" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</Window>

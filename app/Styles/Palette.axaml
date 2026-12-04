@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+  <!-- Палитра: тёмный премиальный барбершоп + золото -->
+  <Color x:Key="BgColor">#0C0C10</Color>
+  <Color x:Key="SidebarColor">#101015</Color>
+  <Color x:Key="SurfaceColor">#15151B</Color>
+  <Color x:Key="SurfaceAltColor">#1C1C24</Color>
+  <Color x:Key="LineColor">#2A2A33</Color>
+  <Color x:Key="GoldColor">#C8A45C</Color>
+  <Color x:Key="GoldBrightColor">#E3C186</Color>
+  <Color x:Key="GoldDarkColor">#A98434</Color>
+  <Color x:Key="TextColor">#F4F0E6</Color>
+  <Color x:Key="MutedColor">#9A9489</Color>
+  <Color x:Key="DangerColor">#E06C75</Color>
+  <Color x:Key="SuccessColor">#6FCF97</Color>
+
+  <SolidColorBrush x:Key="BgBrush" Color="{StaticResource BgColor}" />
+  <SolidColorBrush x:Key="SidebarBrush" Color="{StaticResource SidebarColor}" />
+  <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}" />
+  <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}" />
+  <SolidColorBrush x:Key="LineBrush" Color="{StaticResource LineColor}" />
+  <SolidColorBrush x:Key="GoldBrush" Color="{StaticResource GoldColor}" />
+  <SolidColorBrush x:Key="GoldBrightBrush" Color="{StaticResource GoldBrightColor}" />
+  <SolidColorBrush x:Key="GoldDarkBrush" Color="{StaticResource GoldDarkColor}" />
+  <SolidColorBrush x:Key="GoldSoftBrush" Color="#4A3B1E" />
+  <SolidColorBrush x:Key="TextBrush" Color="{StaticResource TextColor}" />
+  <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}" />
+  <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}" />
+  <SolidColorBrush x:Key="DangerSoftBrush" Color="#2A1518" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}" />
+  <SolidColorBrush x:Key="SuccessSoftBrush" Color="#12241B" />
+  <SolidColorBrush x:Key="InkBrush" Color="#15110A" />
+
+  <!-- Акцент Fluent (фокус, выделение, переключатели) -->
+  <Color x:Key="SystemAccentColor">#C8A45C</Color>
+  <Color x:Key="SystemAccentColorLight1">#E3C186</Color>
+  <Color x:Key="SystemAccentColorLight2">#EFD79A</Color>
+  <Color x:Key="SystemAccentColorLight3">#F5E6BD</Color>
+  <Color x:Key="SystemAccentColorDark1">#A98434</Color>
+  <Color x:Key="SystemAccentColorDark2">#86661F</Color>
+  <Color x:Key="SystemAccentColorDark3">#5C4513</Color>
+
+  <!-- Таблицы DataGrid -->
+  <SolidColorBrush x:Key="DataGridColumnHeaderBackgroundBrush" Color="#17171D" />
+  <SolidColorBrush x:Key="DataGridColumnHeaderForegroundBrush" Color="#9A9489" />
+  <SolidColorBrush x:Key="DataGridColumnHeaderHoveredBackgroundBrush" Color="#1F1F27" />
+  <SolidColorBrush x:Key="DataGridColumnHeaderPressedBackgroundBrush" Color="#262630" />
+  <SolidColorBrush x:Key="DataGridRowBackgroundBrush" Color="Transparent" />
+  <SolidColorBrush x:Key="DataGridRowSelectedBackgroundBrush" Color="#C8A45C" />
+  <SolidColorBrush x:Key="DataGridRowSelectedHoveredBackgroundBrush" Color="#E3C186" />
+  <SolidColorBrush x:Key="DataGridRowSelectedUnfocusedBackgroundBrush" Color="#C8A45C" />
+  <SolidColorBrush x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundBrush" Color="#E3C186" />
+  <sys:Double x:Key="DataGridRowSelectedBackgroundOpacity">0.20</sys:Double>
+  <sys:Double x:Key="DataGridRowSelectedHoveredBackgroundOpacity">0.28</sys:Double>
+  <sys:Double x:Key="DataGridRowSelectedUnfocusedBackgroundOpacity">0.20</sys:Double>
+  <sys:Double x:Key="DataGridRowSelectedHoveredUnfocusedBackgroundOpacity">0.28</sys:Double>
+
+</ResourceDictionary>

@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.ShellView">
+  <Grid ColumnDefinitions="252,*">
+    <!-- Боковая панель -->
+    <Border Grid.Column="0" Background="{DynamicResource SidebarBrush}"
+            BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,*,Auto" Margin="16,24,16,18">
+        <StackPanel Orientation="Horizontal" Spacing="12" Margin="6,0,0,0">
+          <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource GoldBrush}">
+            <TextBlock Text="B" FontFamily="Georgia" FontSize="21" FontWeight="Bold"
+                       Foreground="{DynamicResource InkBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="15" />
+            <TextBlock Text="ЗАПИСЬ В БАРБЕРШОП" FontSize="8"
+                       Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel x:Name="NavPanel" Grid.Row="1" Spacing="4" Margin="0,34,0,0" />
+
+        <StackPanel Grid.Row="2" Spacing="12">
+          <Border Classes="divider" />
+          <Grid ColumnDefinitions="Auto,*" Margin="2,0,0,0">
+            <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource GoldBrush}">
+              <TextBlock x:Name="AvatarText" FontWeight="Bold" FontSize="14"
+                         Foreground="{DynamicResource InkBrush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" Spacing="1">
+              <TextBlock x:Name="UserNameText" FontSize="13" FontWeight="SemiBold"
+                         TextTrimming="CharacterEllipsis" />
+              <TextBlock x:Name="UserRoleText" FontSize="11"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+          </Grid>
+          <Button x:Name="LogoutButton" Classes="logout" Content="Выйти из системы"
+                  HorizontalAlignment="Stretch" Click="OnLogoutClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Рабочая область -->
+    <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
+      <Border Padding="36,26,36,16">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="3">
+            <TextBlock x:Name="TitleText" Classes="h1" />
+            <TextBlock x:Name="SubtitleText" Classes="muted" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+            <TextBlock x:Name="DateText" Classes="muted" VerticalAlignment="Center" />
+            <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource GoldBrush}">
+              <TextBlock x:Name="HeaderAvatarText" FontWeight="Bold" FontSize="14"
+                         Foreground="{DynamicResource InkBrush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border x:Name="Toast" Grid.Row="1" IsVisible="False" Margin="36,0,36,12"
+              CornerRadius="8" Padding="14,10">
+        <TextBlock x:Name="ToastText" FontSize="13" TextWrapping="Wrap" />
+      </Border>
+
+      <ContentControl x:Name="SectionHost" Grid.Row="2" Margin="36,0,36,26" />
+    </Grid>
+  </Grid>
+</UserControl>

@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.LoginView">
+  <Grid ColumnDefinitions="1.15*,1*">
+    <!-- Брендовая панель -->
+    <Border Grid.Column="0" Padding="64,52">
+      <Border.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+          <GradientStop Color="#1B1509" Offset="0" />
+          <GradientStop Color="#0C0C10" Offset="0.65" />
+          <GradientStop Color="#0C0C10" Offset="1" />
+        </LinearGradientBrush>
+      </Border.Background>
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Spacing="14">
+          <Border Width="46" Height="46" CornerRadius="23" Background="{DynamicResource GoldBrush}">
+            <TextBlock Text="B" FontFamily="Georgia" FontSize="25" FontWeight="Bold"
+                       Foreground="{DynamicResource InkBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="1">
+            <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="19"
+                       Foreground="{DynamicResource TextBrush}" />
+            <TextBlock Text="ПРЕМИАЛЬНЫЙ БАРБЕРШОП" FontSize="9"
+                       Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="22" MaxWidth="520"
+                    HorizontalAlignment="Left">
+          <Border Width="52" Height="2" Background="{DynamicResource GoldBrush}"
+                  HorizontalAlignment="Left" />
+          <TextBlock Text="Стиль начинается с записи"
+                     FontFamily="Georgia" FontSize="44" LineHeight="52"
+                     Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" />
+          <TextBlock Text="Онлайн-запись, расписание мастеров и управление клиентской базой — в одном приложении для барбершопа."
+                     FontSize="15" LineHeight="24"
+                     Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+          <StackPanel Spacing="12" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="◆" Foreground="{DynamicResource GoldBrush}" FontSize="12"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="Запись к мастеру за несколько секунд" FontSize="13"
+                         Foreground="{DynamicResource TextBrush}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="◆" Foreground="{DynamicResource GoldBrush}" FontSize="12"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="Расписание и загрузка барберов в реальном времени" FontSize="13"
+                         Foreground="{DynamicResource TextBrush}" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+              <TextBlock Text="◆" Foreground="{DynamicResource GoldBrush}" FontSize="12"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="Отчёты и экспорт журнала записей в Excel" FontSize="13"
+                         Foreground="{DynamicResource TextBrush}" />
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Spacing="6">
+          <Border Height="1" Background="#2A2A33" Margin="0,0,0,10" />
+          <TextBlock Text="ЕЖЕДНЕВНО С 09:00 ДО 20:00" FontSize="10"
+                     Foreground="{DynamicResource MutedBrush}" />
+          <TextBlock Text="Москва · ул. Тверская, 12" FontSize="12"
+                     Foreground="{DynamicResource MutedBrush}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Форма входа -->
+    <Border Grid.Column="1" Background="{DynamicResource BgBrush}" Padding="56,40">
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel MaxWidth="390" VerticalAlignment="Center" Spacing="14">
+          <TextBlock Classes="h1" Text="Вход в систему" />
+          <TextBlock Classes="muted" Text="Введите логин и пароль, чтобы продолжить" />
+
+          <StackPanel Spacing="6" Margin="0,14,0,0">
+            <TextBlock Classes="label" Text="ЛОГИН" />
+            <TextBox x:Name="LoginBox" Watermark="Например, admin" />
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ПАРОЛЬ" />
+            <TextBox x:Name="PasswordBox" PasswordChar="●" Watermark="Не менее 8 символов" />
+          </StackPanel>
+
+          <CheckBox x:Name="ShowPasswordCheck" Content="Показать пароль" FontSize="12"
+                    Click="OnTogglePassword" />
+
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+
+          <Button x:Name="LoginButton" Content="ВОЙТИ" HorizontalAlignment="Stretch"
+                  Margin="0,6,0,0" Click="OnLoginClick" />
+
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"
+                      Margin="0,4,0,0">
+            <TextBlock Classes="muted" Text="Нет аккаунта?" VerticalAlignment="Center" />
+            <Button Classes="link" Content="Создать аккаунт" Click="OnRegisterClick" />
+          </StackPanel>
+
+          <Border Classes="card" Padding="14" Background="#111116" Margin="0,18,0,0">
+            <StackPanel Spacing="7">
+              <TextBlock Classes="label" Text="ДЕМОНСТРАЦИОННЫЕ УЧЁТНЫЕ ЗАПИСИ" />
+              <TextBlock Text="admin / Admin123! — администратор" FontSize="12"
+                         Foreground="{DynamicResource MutedBrush}" />
+              <TextBlock Text="manager / Manager123! — менеджер" FontSize="12"
+                         Foreground="{DynamicResource MutedBrush}" />
+              <TextBlock Text="client / Client123! — клиент" FontSize="12"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+          </Border>
+
+          <Button Classes="link" Content="Настройки подключения к базе данных"
+                  HorizontalAlignment="Center" FontSize="12" Click="OnSettingsClick" />
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</UserControl>

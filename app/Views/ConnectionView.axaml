@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.ConnectionView">
+  <Border>
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#141008" Offset="0" />
+        <GradientStop Color="#0C0C10" Offset="0.6" />
+        <GradientStop Color="#0C0C10" Offset="1" />
+      </LinearGradientBrush>
+    </Border.Background>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <Border Classes="card" MaxWidth="580" Margin="0,40" Padding="40,34"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="14">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource GoldBrush}">
+              <TextBlock Text="B" FontFamily="Georgia" FontSize="22" FontWeight="Bold"
+                         Foreground="{DynamicResource InkBrush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="16" />
+              <TextBlock Text="ПОДКЛЮЧЕНИЕ К POSTGRESQL" FontSize="9"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="6" Margin="0,8,0,0">
+            <TextBlock Classes="h1" Text="Настройка базы данных" />
+            <TextBlock Classes="muted"
+                       Text="Укажите параметры локального PostgreSQL 18 (Postgres.app)." />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="2*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="СЕРВЕР" />
+              <TextBox x:Name="HostBox" Watermark="localhost" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ПОРТ" />
+              <TextBox x:Name="PortBox" Watermark="5432" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="БАЗА ДАННЫХ" />
+            <TextBox x:Name="DatabaseBox" Watermark="barberbooking" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ПОЛЬЗОВАТЕЛЬ" />
+              <TextBox x:Name="UsernameBox" Watermark="Имя пользователя macOS" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ПАРОЛЬ (ЕСЛИ ЗАДАН)" />
+              <TextBox x:Name="PasswordBox" PasswordChar="●" />
+            </StackPanel>
+          </Grid>
+
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+            <Button x:Name="ConnectButton" Content="ПОДКЛЮЧИТЬСЯ" Click="OnConnectClick" />
+            <Button x:Name="TestButton" Classes="secondary" Content="Проверить связь"
+                    Click="OnTestClick" />
+          </StackPanel>
+
+          <Border Classes="card" Padding="14" Background="#111116">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="ПОДСКАЗКА" />
+              <TextBlock FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"
+                         Text="Postgres.app должен быть запущен. Если базы barberbooking нет, приложение создаст её, таблицы и демонстрационные данные автоматически. Пользователь по умолчанию — учётная запись macOS." />
+            </StackPanel>
+          </Border>
+
+          <Button x:Name="BackButton" Classes="link" Content="← Вернуться к входу"
+                  HorizontalAlignment="Center" Click="OnBackClick" IsVisible="False" />
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Border>
+</UserControl>

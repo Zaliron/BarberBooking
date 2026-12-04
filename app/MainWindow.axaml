@@ -1,0 +1,9 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BarberBooking.MainWindow"
+        Title="BarberBooking — премиальный барбершоп"
+        Width="1320" Height="860"
+        MinWidth="1120" MinHeight="720"
+        WindowStartupLocation="CenterScreen">
+  <ContentControl x:Name="RootHost" />
+</Window>

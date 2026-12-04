@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.RegisterView">
+  <Border>
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Color="#141008" Offset="0" />
+        <GradientStop Color="#0C0C10" Offset="0.55" />
+        <GradientStop Color="#0C0C10" Offset="1" />
+      </LinearGradientBrush>
+    </Border.Background>
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+      <Border Classes="card" MaxWidth="640" Margin="0,36" Padding="40,34"
+              HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="16">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Border Width="40" Height="40" CornerRadius="20" Background="{DynamicResource GoldBrush}">
+              <TextBlock Text="B" FontFamily="Georgia" FontSize="22" FontWeight="Bold"
+                         Foreground="{DynamicResource InkBrush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="16" />
+              <TextBlock Text="РЕГИСТРАЦИЯ КЛИЕНТА" FontSize="9"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+          </StackPanel>
+
+          <StackPanel Spacing="6" Margin="0,10,0,0">
+            <TextBlock Classes="h1" Text="Создать аккаунт" />
+            <TextBlock Classes="muted"
+                       Text="Зарегистрируйтесь, чтобы записываться к мастерам онлайн." />
+          </StackPanel>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ФИО" />
+            <TextBox x:Name="FullNameBox" Watermark="Иван Иванов" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ЛОГИН" />
+              <TextBox x:Name="LoginBox" Watermark="ivan.ivanov" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ТЕЛЕФОН" />
+              <TextBox x:Name="PhoneBox" Watermark="+7 900 123-45-67" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="ЭЛЕКТРОННАЯ ПОЧТА (НЕОБЯЗАТЕЛЬНО)" />
+            <TextBox x:Name="EmailBox" Watermark="ivan@example.com" />
+          </StackPanel>
+
+          <Grid ColumnDefinitions="*,*">
+            <StackPanel Spacing="6" Margin="0,0,8,0">
+              <TextBlock Classes="label" Text="ПАРОЛЬ" />
+              <TextBox x:Name="PasswordBox" PasswordChar="●" Watermark="Минимум 8 символов" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
+              <TextBlock Classes="label" Text="ПОВТОРИТЕ ПАРОЛЬ" />
+              <TextBox x:Name="ConfirmBox" PasswordChar="●" Watermark="Повторите пароль" />
+            </StackPanel>
+          </Grid>
+
+          <CheckBox x:Name="ShowPasswordCheck" Content="Показать пароли" FontSize="12"
+                    Click="OnTogglePassword" />
+
+          <Border x:Name="MessagePanel" Classes="errorPanel" IsVisible="False">
+            <TextBlock x:Name="MessageText" Classes="errorText" />
+          </Border>
+
+          <Button Content="ЗАРЕГИСТРИРОВАТЬСЯ" HorizontalAlignment="Stretch"
+                  Margin="0,6,0,0" Click="OnRegisterClick" />
+
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+            <TextBlock Classes="muted" Text="Уже есть аккаунт?" VerticalAlignment="Center" />
+            <Button Classes="link" Content="Войти" Click="OnBackClick" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </ScrollViewer>
+  </Border>
+</UserControl>

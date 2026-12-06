@@ -85,6 +85,18 @@ public sealed class Barber
     public string ExperienceText => ExperienceYears + " лет";
     public string ActiveText => IsActive ? "Работает" : "Не активен";
 
+    public string Initials
+    {
+        get
+        {
+            var parts = FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0) return "?";
+            return parts.Length == 1
+                ? parts[0][..1].ToUpperInvariant()
+                : (parts[0][..1] + parts[1][..1]).ToUpperInvariant();
+        }
+    }
+
     public override string ToString() => FullName;
 }
 

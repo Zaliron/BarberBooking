@@ -4,7 +4,8 @@
 клиентская база, роли администратора, менеджера и клиента, отчёты и экспорт в Excel.
 
 **Стек:** C# · .NET 8 · Avalonia UI 11.2.3 · PostgreSQL 18 · Npgsql · ClosedXML · SkiaSharp
-**Платформа:** macOS (Apple Silicon), проверено на macOS 27.0.1 / arm64
+**Платформы:** macOS (Apple Silicon) и Windows 10/11 x64. Основная проверка —
+macOS 27.0.1 / arm64; для Windows подготовлена self-contained сборка `win-x64`.
 
 ![Главный экран](docs/screenshots/02-admin-dashboard.png)
 
@@ -18,6 +19,14 @@
 При первом запуске приложение само создаст базу `barberbooking`, таблицы, ограничения
 и демонстрационные данные. Терминал и установленный .NET для запуска готового `.app`
 не требуются — сборка self-contained.
+
+### Windows 10/11
+
+Готовая сборка: `dist/BarberBooking-win-x64.zip` (собирается командой
+`bash scripts/build-windows.sh` на macOS или `scripts\build-windows.ps1` на Windows).
+Распакуйте архив и запустите `BarberBooking.exe`; при первом запуске укажите
+пользователя `postgres` и пароль PostgreSQL. Подробно —
+[`docs/13_Установка_Windows.md`](docs/13_Установка_Windows.md).
 
 ### Демонстрационные учётные записи
 
@@ -78,26 +87,28 @@
 и защита баз данных» (108 часов, 18 тем). Матрица соответствия и фактические результаты —
 [`docs/12_Соответствие_ПМ02.md`](docs/12_Соответствие_ПМ02.md); готовый отчёт —
 [`docs/Отчёт_по_практике_BarberBooking.docx`](docs/Отчёт_по_практике_BarberBooking.docx)
-и PDF рядом с ним. В отчёте 33 страницы, титульный лист, аттестационный лист-дневник,
+и PDF рядом с ним. В отчёте 34 страницы, титульный лист, аттестационный лист-дневник,
 18 разделов и приложения.
 
 ---
 
 ## Требования
 
-- macOS 11+ (проверено на macOS 27, Apple Silicon).
-- PostgreSQL 18 (Postgres.app) на `localhost:5432`, пользователь — учётная запись macOS.
+- macOS 11+ (проверено на macOS 27, Apple Silicon) или Windows 10/11 x64.
+- PostgreSQL 18 на `localhost:5432`. macOS: Postgres.app, пользователь — учётная запись
+  macOS. Windows: установщик EDB, пользователь `postgres` и пароль.
 - Для сборки из исходников: .NET 8 SDK (в проекте использован SDK 8.0.428).
-- Для работы готового `BarberBooking.app` .NET не требуется.
+- Для работы готовых `BarberBooking.app` / `BarberBooking.exe` .NET не требуется.
 
 ---
 
 ## Структура проекта
 
 ```
-BarberBooking_macOS/
-├── BarberBooking.app          готовое приложение (двойной щелчок)
-├── Запустить.command          запуск .app или резервный запуск из исходников
+BarberBooking/
+├── BarberBooking.app          готовое приложение для macOS
+├── Запустить.command          запуск .app на macOS
+├── Запустить_Windows.bat      запуск BarberBooking.exe на Windows
 ├── app/                       исходный код Avalonia UI
 │   ├── Configuration/         настройки подключения, пути, журнал
 │   ├── Data/                  Db, репозитории, инициализация БД
@@ -109,8 +120,8 @@ BarberBooking_macOS/
 │   └── appsettings.json       параметры подключения по умолчанию
 ├── database/                  SQL-скрипты, схема, отчёты, резервное копирование
 ├── docs/                      документация практики, ER-диаграмма, скриншоты
-├── packaging/                 Info.plist и иконка .app
-├── scripts/                   сборка .app и резервный запуск
+├── packaging/                 Info.plist, иконки .icns/.ico
+├── scripts/                   сборка macOS/Windows и резервный запуск
 └── tests/                     28 интеграционных тестов (xUnit)
 ```
 
@@ -128,7 +139,9 @@ BarberBooking_macOS/
 
 | Файл | Назначение |
 |---|---|
-| `database/00_init_database.sh` | создать базу и применить схему с демо-данными |
+| `database/00_init_database.sh` | создать базу и применить схему с демо-данными (macOS) |
+| `database/00_init_database.ps1` | то же для Windows |
+| `database/04_backup.ps1` | резервное копирование на Windows |
 | `database/01_create.sql` | таблицы, ключи, индексы, ограничения, представление |
 | `database/02_seed.sql` | демонстрационные пользователи, барберы, услуги, записи |
 | `database/03_queries.sql` | аналитические запросы для отчёта и защиты |

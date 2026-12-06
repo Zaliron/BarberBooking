@@ -91,7 +91,7 @@ public partial class ConnectionView : UserControl
             var ok = await Db.TestConnectionAsync(config.BuildConnectionString("postgres"));
             ShowMessage(ok
                 ? "Сервер PostgreSQL отвечает. Можно подключаться."
-                : "Сервер не отвечает. Проверьте, что Postgres.app запущен и порт указан верно.", !ok);
+                : "Сервер не отвечает. Проверьте, что PostgreSQL запущен и порт указан верно.", !ok);
         }
         catch (Exception ex)
         {

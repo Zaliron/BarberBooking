@@ -15,9 +15,14 @@ public sealed class DatabaseConfig
     public string Username { get; set; } = "";
     public string Password { get; set; } = "";
 
-    /// <summary>Если имя пользователя не задано — используется учётная запись macOS.</summary>
+    /// <summary>
+    /// Если имя не задано: macOS — учётная запись пользователя,
+    /// Windows — стандартная роль postgres (её создаёт установщик PostgreSQL).
+    /// </summary>
     public string EffectiveUsername =>
-        string.IsNullOrWhiteSpace(Username) ? Environment.UserName : Username.Trim();
+        string.IsNullOrWhiteSpace(Username)
+            ? (OperatingSystem.IsWindows() ? "postgres" : Environment.UserName)
+            : Username.Trim();
 
     public string BuildConnectionString(string? database = null)
     {
@@ -51,7 +56,7 @@ public sealed class DatabaseConfig
     public string Describe() => $"{Host}:{Port}/{Database} ({EffectiveUsername})";
 }
 
-/// <summary>Настройки приложения (хранятся в ~/Library/Application Support/BarberBooking).</summary>
+/// <summary>Настройки приложения (macOS: ~/Library/Application Support, Windows: %APPDATA%).</summary>
 public sealed class AppSettings
 {
     public DatabaseConfig Database { get; set; } = new();

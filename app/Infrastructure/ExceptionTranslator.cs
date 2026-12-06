@@ -18,7 +18,7 @@ public static class ExceptionTranslator
 
             case NpgsqlException or TimeoutException:
                 return "Не удалось подключиться к базе данных PostgreSQL. " +
-                       "Проверьте, что Postgres.app запущен, и параметры подключения в настройках.";
+                       "Проверьте, что сервер PostgreSQL запущен, и параметры подключения в настройках.";
 
             case UnauthorizedAccessException:
                 return "Нет доступа к файлу. Проверьте права на папку.";
@@ -69,7 +69,7 @@ public static class ExceptionTranslator
         "53300" => "Слишком много подключений к базе данных. Попробуйте позже.",
 
         "08001" or "08006" =>
-            "Нет соединения с PostgreSQL. Проверьте, что Postgres.app запущен.",
+            "Нет соединения с PostgreSQL. Проверьте, что сервер PostgreSQL запущен.",
 
         "57014" => "Запрос к базе данных был отменён по тайм-ауту.",
 

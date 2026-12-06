@@ -4,6 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Threading;
 using BarberBooking.Configuration;
 using BarberBooking.Data;
 using BarberBooking.Infrastructure;
@@ -17,6 +18,7 @@ public partial class MainWindow : Window
 {
     private readonly AppSettings _settings;
     private bool _databaseReady;
+    private bool _pendingBooking;
 
     public MainWindow()
     {
@@ -39,7 +41,7 @@ public partial class MainWindow : Window
         {
             await Task.Run(() => DatabaseBootstrapper.Prepare(_settings.Database));
             _databaseReady = true;
-            ShowLogin();
+            ShowLanding();
         }
         catch (Exception ex)
         {
@@ -87,12 +89,29 @@ public partial class MainWindow : Window
         RootHost.Content = panel;
     }
 
-    public void ShowLogin(string? message = null, bool error = false)
+    /// <summary>Публичная витрина: гость видит клуб, но запись начинается после входа.</summary>
+    private void ShowLanding()
     {
-        var view = new LoginView();
+        _pendingBooking = false;
+        var view = new LandingView();
+        view.LoginRequested += () => ShowLogin();
+        view.RegisterRequested += ShowRegister;
+        view.BookRequested += () =>
+        {
+            _pendingBooking = true;
+            ShowLogin(bookingIntent: true);
+        };
+        view.SettingsRequested += () => ShowConnection(null, allowBack: _databaseReady);
+        RootHost.Content = view;
+    }
+
+    public void ShowLogin(string? message = null, bool error = false, bool bookingIntent = false)
+    {
+        var view = new LoginView(bookingIntent);
         view.LoggedIn += OnLoggedIn;
         view.RegisterRequested += ShowRegister;
         view.SettingsRequested += () => ShowConnection(null, allowBack: _databaseReady);
+        view.BackRequested += ShowLanding;
         RootHost.Content = view;
 
         if (!string.IsNullOrWhiteSpace(message))
@@ -106,7 +125,11 @@ public partial class MainWindow : Window
     {
         var view = new RegisterView();
         view.Registered += OnLoggedIn;
-        view.BackRequested += () => ShowLogin();
+        view.BackRequested += () =>
+        {
+            if (_databaseReady) ShowLanding();
+            else ShowLogin();
+        };
         RootHost.Content = view;
     }
 
@@ -116,9 +139,16 @@ public partial class MainWindow : Window
         shell.LoggedOut += () =>
         {
             AuthService.Logout();
-            ShowLogin("Вы вышли из системы.");
+            _pendingBooking = false;
+            ShowLanding();
         };
         RootHost.Content = shell;
+
+        if (_pendingBooking)
+        {
+            _pendingBooking = false;
+            Dispatcher.UIThread.Post(shell.OpenNewAppointment);
+        }
     }
 
     private void ShowConnection(string? error, bool allowBack = false)
@@ -130,7 +160,11 @@ public partial class MainWindow : Window
             _settings.Save();
             await ConnectAsync();
         };
-        view.BackRequested += () => ShowLogin();
+        view.BackRequested += () =>
+        {
+            if (_databaseReady) ShowLanding();
+            else ShowLogin();
+        };
         RootHost.Content = view;
     }
 }

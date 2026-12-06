@@ -29,7 +29,7 @@
           <StackPanel Spacing="6" Margin="0,8,0,0">
             <TextBlock Classes="h1" Text="Настройка базы данных" />
             <TextBlock Classes="muted"
-                       Text="Укажите параметры локального PostgreSQL 18 (Postgres.app)." />
+                       Text="Укажите параметры локального PostgreSQL 18." />
           </StackPanel>
 
           <Grid ColumnDefinitions="2*,*">
@@ -51,7 +51,7 @@
           <Grid ColumnDefinitions="*,*">
             <StackPanel Spacing="6" Margin="0,0,8,0">
               <TextBlock Classes="label" Text="ПОЛЬЗОВАТЕЛЬ" />
-              <TextBox x:Name="UsernameBox" Watermark="Имя пользователя macOS" />
+              <TextBox x:Name="UsernameBox" Watermark="postgres" />
             </StackPanel>
             <StackPanel Grid.Column="1" Spacing="6" Margin="8,0,0,0">
               <TextBlock Classes="label" Text="ПАРОЛЬ (ЕСЛИ ЗАДАН)" />
@@ -73,7 +73,7 @@
             <StackPanel Spacing="6">
               <TextBlock Classes="label" Text="ПОДСКАЗКА" />
               <TextBlock FontSize="12" Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap"
-                         Text="Postgres.app должен быть запущен. Если базы barberbooking нет, приложение создаст её, таблицы и демонстрационные данные автоматически. Пользователь по умолчанию — учётная запись macOS." />
+                         Text="Сервер PostgreSQL должен быть запущен. Если базы barberbooking нет, приложение создаст её, таблицы и демонстрационные данные автоматически. По умолчанию используется учётная запись ОС (macOS) или postgres (Windows)." />
             </StackPanel>
           </Border>
 

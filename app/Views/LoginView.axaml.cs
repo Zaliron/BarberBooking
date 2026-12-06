@@ -17,14 +17,23 @@ public partial class LoginView : UserControl
     public event Action<UserAccount>? LoggedIn;
     public event Action? RegisterRequested;
     public event Action? SettingsRequested;
+    public event Action? BackRequested;
 
-    public LoginView()
+    public LoginView(bool bookingIntent = false)
     {
         InitializeComponent();
 
         LoginBox.KeyDown += OnFieldKeyDown;
         PasswordBox.KeyDown += OnFieldKeyDown;
-        LoginBox.Text = "admin";
+
+        if (bookingIntent)
+        {
+            BookingHint.IsVisible = true;
+            BookingHintText.Text = "Войдите или создайте аккаунт, чтобы выбрать мастера и время. "
+                                   + "Запись доступна только участникам клуба.";
+        }
+
+        LoginBox.Text = bookingIntent ? string.Empty : "admin";
         LoginBox.Focus();
     }
 
@@ -51,6 +60,8 @@ public partial class LoginView : UserControl
     private void OnRegisterClick(object? sender, RoutedEventArgs e) => RegisterRequested?.Invoke();
 
     private void OnSettingsClick(object? sender, RoutedEventArgs e) => SettingsRequested?.Invoke();
+
+    private void OnBackClick(object? sender, RoutedEventArgs e) => BackRequested?.Invoke();
 
     private void OnTogglePassword(object? sender, RoutedEventArgs e)
         => PasswordBox.PasswordChar = ShowPasswordCheck.IsChecked == true ? '\0' : '●';

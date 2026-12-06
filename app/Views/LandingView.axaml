@@ -1,0 +1,325 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.LandingView">
+  <Grid RowDefinitions="Auto,*">
+    <!-- Верхняя навигация -->
+    <Border Background="#0B0B0F" BorderBrush="{DynamicResource LineBrush}"
+            BorderThickness="0,0,0,1">
+      <Grid ColumnDefinitions="Auto,*,Auto" Margin="52,16">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Border Width="38" Height="38" CornerRadius="19" Background="{DynamicResource GoldBrush}">
+            <TextBlock Text="B" FontFamily="Georgia" FontSize="21" FontWeight="Bold"
+                       Foreground="{DynamicResource InkBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <StackPanel VerticalAlignment="Center" Spacing="0">
+            <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="16" />
+            <TextBlock Text="ELITE BARBERSHOP" FontSize="8"
+                       Foreground="{DynamicResource MutedBrush}" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+          <Button Classes="topNav" Content="УСЛУГИ" Click="OnServicesClick" />
+          <Button Classes="topNav" Content="МАСТЕРА" Click="OnMastersClick" />
+          <Button Classes="topNav" Content="ФИЛОСОФИЯ" Click="OnPhilosophyClick" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"
+                    VerticalAlignment="Center">
+          <Button Classes="topNav" Content="ВОЙТИ" Click="OnLoginClick" />
+          <Button Classes="small" Content="ЗАПИСАТЬСЯ" Click="OnBookClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <ScrollViewer x:Name="PageScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+      <StackPanel Spacing="0">
+        <!-- Герой -->
+        <Grid ColumnDefinitions="1.08*,0.92*" Margin="52,48,52,40">
+          <StackPanel VerticalAlignment="Center" Spacing="18" MaxWidth="650">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Border Width="34" Height="1" Background="{DynamicResource GoldBrush}"
+                      VerticalAlignment="Center" />
+              <TextBlock Classes="eyebrow" Text="МОСКВА · ТВЕРСКАЯ, 12 · С 2014 ГОДА" />
+            </StackPanel>
+
+            <TextBlock Classes="heroTitle" Text="Барбершоп, где важна каждая деталь" />
+            <TextBlock Text="Закрытый клуб мужского стиля: стрижка, борода и уход. Мы не торопимся — и не даём вам торопиться."
+                       FontSize="15" LineHeight="25" TextWrapping="Wrap"
+                       Foreground="{DynamicResource MutedBrush}" MaxWidth="560" />
+
+            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+              <Button Content="ЗАПИСАТЬСЯ" Click="OnBookClick" />
+              <Button Classes="outline" Content="СМОТРЕТЬ УСЛУГИ" Click="OnServicesClick" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+              <TextBlock Text="◆" Foreground="{DynamicResource GoldBrush}" FontSize="10"
+                         VerticalAlignment="Center" />
+              <TextBlock Text="Онлайн-запись открывается после входа — так мы сохраняем приватность и историю визитов."
+                         FontSize="11" Foreground="{DynamicResource MutedBrush}"
+                         TextWrapping="Wrap" MaxWidth="540" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Визуальный акцент -->
+          <Border Grid.Column="1" Height="420" CornerRadius="210,210,18,18"
+                  BorderBrush="#3A2E18" BorderThickness="1" ClipToBounds="True"
+                  Margin="18,0,0,0">
+            <Border.Background>
+              <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+                <GradientStop Color="#241B0D" Offset="0" />
+                <GradientStop Color="#121218" Offset="0.62" />
+                <GradientStop Color="#0C0C10" Offset="1" />
+              </LinearGradientBrush>
+            </Border.Background>
+            <Grid>
+              <Border Width="300" Height="300" CornerRadius="150"
+                      BorderBrush="#5A4520" BorderThickness="1"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <Border Width="246" Height="246" CornerRadius="123"
+                      BorderBrush="#332817" BorderThickness="1"
+                      HorizontalAlignment="Center" VerticalAlignment="Center" />
+              <TextBlock Text="B" FontFamily="Georgia" FontSize="210" FontWeight="Bold"
+                         Foreground="#2E2412" HorizontalAlignment="Center"
+                         VerticalAlignment="Center" Margin="0,-20,0,0" />
+              <Border CornerRadius="12" Background="#99150F08" BorderBrush="#4A3B1E"
+                      BorderThickness="1" Padding="12,7" Margin="22"
+                      HorizontalAlignment="Left" VerticalAlignment="Top">
+                <TextBlock Text="PRIVATE CLUB" FontSize="9" FontWeight="SemiBold"
+                           Foreground="{DynamicResource GoldBrush}" />
+              </Border>
+              <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Center"
+                          Spacing="4" Margin="0,0,0,28">
+                <TextBlock Text="EST. 2014" FontSize="10" Foreground="{DynamicResource GoldBrush}"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="ИСКУССТВО БЫТЬ СОБОЙ" FontSize="11"
+                           Foreground="{DynamicResource MutedBrush}" HorizontalAlignment="Center" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+
+        <!-- Показатели -->
+        <Border Margin="52,0,52,48" Background="#101015" BorderBrush="{DynamicResource LineBrush}"
+                BorderThickness="1" CornerRadius="14" Padding="8,18">
+          <Grid ColumnDefinitions="*,1,*,1,*,1,*">
+            <StackPanel HorizontalAlignment="Center" Spacing="3">
+              <TextBlock Text="С 2014" FontFamily="Georgia" FontSize="25"
+                         Foreground="{DynamicResource GoldBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="ГОД ОСНОВАНИЯ" Classes="statLabel" HorizontalAlignment="Center" />
+            </StackPanel>
+            <Border Grid.Column="1" Width="1" Background="{DynamicResource LineBrush}" Margin="0,4" />
+            <StackPanel Grid.Column="2" HorizontalAlignment="Center" Spacing="3">
+              <TextBlock Text="5" FontFamily="Georgia" FontSize="25"
+                         Foreground="{DynamicResource GoldBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="МАСТЕРОВ" Classes="statLabel" HorizontalAlignment="Center" />
+            </StackPanel>
+            <Border Grid.Column="3" Width="1" Background="{DynamicResource LineBrush}" Margin="0,4" />
+            <StackPanel Grid.Column="4" HorizontalAlignment="Center" Spacing="3">
+              <TextBlock Text="8" FontFamily="Georgia" FontSize="25"
+                         Foreground="{DynamicResource GoldBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="УСЛУГ" Classes="statLabel" HorizontalAlignment="Center" />
+            </StackPanel>
+            <Border Grid.Column="5" Width="1" Background="{DynamicResource LineBrush}" Margin="0,4" />
+            <StackPanel Grid.Column="6" HorizontalAlignment="Center" Spacing="3">
+              <TextBlock Text="09–20" FontFamily="Georgia" FontSize="25"
+                         Foreground="{DynamicResource GoldBrush}" HorizontalAlignment="Center" />
+              <TextBlock Text="ЕЖЕДНЕВНО" Classes="statLabel" HorizontalAlignment="Center" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Услуги -->
+        <StackPanel x:Name="ServicesSection" Margin="52,0,52,38" Spacing="20">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="eyebrow" Text="МЕНЮ" />
+              <TextBlock Classes="sectionTitle" Text="Услуги, которые говорят за вас" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="Цены и длительность — из актуального прайса"
+                       Classes="muted" VerticalAlignment="Bottom" />
+          </Grid>
+          <ItemsControl x:Name="ServicesList">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="luxCard" Width="276" Margin="0,0,18,18">
+                  <StackPanel Spacing="9">
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold"
+                                 TextWrapping="Wrap" />
+                      <TextBlock Grid.Column="1" Text="{Binding PriceText}" Classes="gold"
+                                 FontSize="15" FontWeight="SemiBold" Margin="10,0,0,0" />
+                    </Grid>
+                    <TextBlock Text="{Binding DescriptionText}" FontSize="12"
+                               Foreground="{DynamicResource MutedBrush}"
+                               TextWrapping="Wrap" Height="38" />
+                    <Border Height="1" Background="{DynamicResource LineBrush}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding DurationText}" FontSize="11"
+                                 Foreground="{DynamicResource MutedBrush}" />
+                      <TextBlock Grid.Column="1" Text="ПОСЛЕ ВХОДА" FontSize="9"
+                                 Foreground="{DynamicResource GoldDarkBrush}" />
+                    </Grid>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- Мастера -->
+        <StackPanel x:Name="MastersSection" Margin="52,0,52,42" Spacing="20">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="eyebrow" Text="КОМАНДА" />
+              <TextBlock Classes="sectionTitle" Text="Мастера, которым доверяют форму" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="link" Content="Все мастера →"
+                    VerticalAlignment="Bottom" Click="OnLoginClick" />
+          </Grid>
+          <ItemsControl x:Name="MastersList">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="luxCard" Width="360" Margin="0,0,18,18">
+                  <Grid ColumnDefinitions="Auto,*">
+                    <Border Width="56" Height="56" CornerRadius="28"
+                            Background="#211B10" BorderBrush="#4A3B1E" BorderThickness="1">
+                      <TextBlock Text="{Binding Initials}" FontFamily="Georgia" FontSize="22"
+                                 Foreground="{DynamicResource GoldBrush}"
+                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Margin="14,0,0,0" Spacing="3"
+                                VerticalAlignment="Center">
+                      <TextBlock Text="{Binding FullName}" FontSize="15" FontWeight="SemiBold" />
+                      <TextBlock Text="{Binding SpecializationText}" FontSize="11"
+                                 Foreground="{DynamicResource MutedBrush}" />
+                      <TextBlock Text="{Binding ExperienceText}" FontSize="10"
+                                 Foreground="{DynamicResource GoldDarkBrush}" />
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+
+        <!-- Философия -->
+        <Border x:Name="PhilosophySection" Margin="52,0,52,42" Background="#101015"
+                BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
+                CornerRadius="18" Padding="34,30">
+          <Grid ColumnDefinitions="1.05*,0.95*">
+            <StackPanel Spacing="12" Margin="0,0,28,0">
+              <TextBlock Classes="eyebrow" Text="ФИЛОСОФИЯ" />
+              <TextBlock Classes="quote"
+                         Text="«Мы не делаем стрижки. Мы создаём образ, который работает на вас.»" />
+              <TextBlock Text="Каждый визит — это 60–90 минут только для вас: без очередей, спешки и лишних слов."
+                         FontSize="13" LineHeight="21" TextWrapping="Wrap"
+                         Foreground="{DynamicResource MutedBrush}" MaxWidth="480" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="16" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="01" FontFamily="Georgia" FontSize="18"
+                           Foreground="{DynamicResource GoldBrush}" Width="30" />
+                <StackPanel Spacing="2">
+                  <TextBlock Text="Приватность" FontSize="13" FontWeight="SemiBold" />
+                  <TextBlock Text="Запись и история визитов доступны только вам." FontSize="11"
+                             Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="02" FontFamily="Georgia" FontSize="18"
+                           Foreground="{DynamicResource GoldBrush}" Width="30" />
+                <StackPanel Spacing="2">
+                  <TextBlock Text="Точность" FontSize="13" FontWeight="SemiBold" />
+                  <TextBlock Text="Слоты по 30 минут и защита от двойной записи." FontSize="11"
+                             Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+              </StackPanel>
+              <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="03" FontFamily="Georgia" FontSize="18"
+                           Foreground="{DynamicResource GoldBrush}" Width="30" />
+                <StackPanel Spacing="2">
+                  <TextBlock Text="Внимание" FontSize="13" FontWeight="SemiBold" />
+                  <TextBlock Text="Мастер, услуга и время — под ваш образ жизни." FontSize="11"
+                             Foreground="{DynamicResource MutedBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Призыв -->
+        <Border Margin="52,0,52,44" CornerRadius="18" Padding="34,28">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+              <GradientStop Color="#2A2112" Offset="0" />
+              <GradientStop Color="#141014" Offset="1" />
+            </LinearGradientBrush>
+          </Border.Background>
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="6">
+              <TextBlock Text="ВАШЕ ВРЕМЯ — ВАША ПРИВИЛЕГИЯ" Classes="eyebrow" />
+              <TextBlock Text="Войдите, чтобы выбрать мастера и время" FontFamily="Georgia"
+                         FontSize="26" TextWrapping="Wrap" />
+              <TextBlock Text="Нет аккаунта? Регистрация занимает меньше минуты."
+                         FontSize="12" Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                        VerticalAlignment="Center">
+              <Button Content="ВОЙТИ И ЗАПИСАТЬСЯ" Click="OnBookClick" />
+              <Button Classes="outline" Content="СОЗДАТЬ АККАУНТ" Click="OnRegisterClick" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Подвал -->
+        <Border BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0"
+                Padding="52,24,52,28">
+          <Grid ColumnDefinitions="1.2*,*,*">
+            <StackPanel Spacing="7">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <Border Width="30" Height="30" CornerRadius="15"
+                        Background="{DynamicResource GoldBrush}">
+                  <TextBlock Text="B" FontFamily="Georgia" FontSize="17" FontWeight="Bold"
+                             Foreground="{DynamicResource InkBrush}"
+                             HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="BARBERBOOKING" FontFamily="Georgia" FontSize="14"
+                           VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="Закрытый клуб мужского стиля. Москва, Тверская, 12."
+                         FontSize="11" Foreground="{DynamicResource MutedBrush}"
+                         TextWrapping="Wrap" MaxWidth="300" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="6">
+              <TextBlock Text="ЧАСЫ" Classes="label" />
+              <TextBlock Text="Ежедневно 09:00–20:00" FontSize="12" />
+              <TextBlock Text="Без выходных" FontSize="11"
+                         Foreground="{DynamicResource MutedBrush}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Spacing="6">
+              <TextBlock Text="ДОСТУП" Classes="label" />
+              <Button Classes="link" Content="Войти в личный кабинет"
+                      HorizontalAlignment="Left" Click="OnLoginClick" />
+              <Button Classes="link" Content="Настройки подключения"
+                      HorizontalAlignment="Left" FontSize="11" Click="OnSettingsClick" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

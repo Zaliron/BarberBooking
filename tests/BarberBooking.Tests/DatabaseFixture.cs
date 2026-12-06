@@ -25,11 +25,12 @@ public sealed class DatabaseFixture : IDisposable
 
         var config = new DatabaseConfig
         {
-            Host = "localhost",
-            Port = 5432,
+            Host = Environment.GetEnvironmentVariable("BARBER_DB_HOST") ?? "localhost",
+            Port = int.TryParse(Environment.GetEnvironmentVariable("BARBER_DB_PORT"), out var port) ? port : 5432,
             Database = TestDatabase,
-            Username = string.Empty,
-            Password = string.Empty
+            Username = Environment.GetEnvironmentVariable("BARBER_DB_USER") ?? string.Empty,
+            Password = Environment.GetEnvironmentVariable("BARBER_DB_PASSWORD")
+                       ?? Environment.GetEnvironmentVariable("PGPASSWORD") ?? string.Empty
         };
 
         DatabaseBootstrapper.Prepare(config);
@@ -45,11 +46,12 @@ public sealed class DatabaseFixture : IDisposable
 
         var config = new DatabaseConfig
         {
-            Host = "localhost",
-            Port = 5432,
+            Host = Environment.GetEnvironmentVariable("BARBER_DB_HOST") ?? "localhost",
+            Port = int.TryParse(Environment.GetEnvironmentVariable("BARBER_DB_PORT"), out var port) ? port : 5432,
             Database = "postgres",
-            Username = string.Empty,
-            Password = string.Empty
+            Username = Environment.GetEnvironmentVariable("BARBER_DB_USER") ?? string.Empty,
+            Password = Environment.GetEnvironmentVariable("BARBER_DB_PASSWORD")
+                       ?? Environment.GetEnvironmentVariable("PGPASSWORD") ?? string.Empty
         };
 
         using var connection = new NpgsqlConnection(config.BuildConnectionString("postgres"));

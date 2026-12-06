@@ -22,3 +22,4 @@ backup/
 # Excel-выгрузки (кроме примеров в документации)
 *.xlsx
 !docs/examples/*.xlsx
+!docs/Таблицы_для_отчёта.xlsx

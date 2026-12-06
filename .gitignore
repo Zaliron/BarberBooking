@@ -23,3 +23,7 @@ backup/
 *.xlsx
 !docs/examples/*.xlsx
 !docs/Таблицы_для_отчёта.xlsx
+
+# Python
+__pycache__/
+*.pyc

@@ -1,17 +1,14 @@
 #!/bin/bash
 # =====================================================================
-#  BarberBooking — запуск приложения двойным щелчком.
-#  Если рядом лежит готовый BarberBooking.app — открывается он.
-#  Иначе выполняется резервный запуск из исходников.
+#  BarberBooking — запуск из исходников на macOS.
+#  Двойной щелчок открывает этот файл в Терминале.
 # =====================================================================
 cd "$(dirname "$0")" || exit 1
 
-APP="BarberBooking.app"
-
-if [ -d "$APP" ]; then
-    open "$APP"
-    exit 0
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Не найден python3. Установите Python 3.9+ с https://www.python.org/downloads/"
+    read -r -p "Нажмите Enter, чтобы закрыть…" _
+    exit 1
 fi
 
-echo "BarberBooking.app не найден — запуск из исходников."
-exec bash scripts/run-debug.sh
+exec python3 run_macos.py "$@"

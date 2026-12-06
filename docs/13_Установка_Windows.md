@@ -10,7 +10,8 @@
 |---|---|---|
 | Windows | 10/11, x64 | да |
 | PostgreSQL | 18.x | да |
-| .NET | 8 Desktop Runtime | нет для готовой self-contained сборки |
+| Python | 3.9+ | да, для run.py |
+| .NET | 8 SDK | да, для сборки приложения |
 | pgAdmin | 4 (ставится вместе с PostgreSQL) | нет, удобно для проверки |
 | DBeaver | любая свежая | нет, альтернатива pgAdmin |
 
@@ -18,19 +19,31 @@
 > клиент. Подойдут pgAdmin, DBeaver или `psql`. В установщике PostgreSQL для Windows
 > pgAdmin 4 обычно устанавливается сразу.
 
-## 2. Быстрый запуск готовой сборки
+## 2. Быстрый запуск
 
-> Если проект скачан с GitHub, папка `dist/` в репозиторий не входит (она в
-> `.gitignore`). Готовый ZIP прикладывается отдельным релизом либо собирается
-> командой `scripts\build-windows.ps1` (нужен .NET 8 SDK).
+1. Установите Python 3.9+ с <https://www.python.org/downloads/>. На первом экране
+   установщика включите **Add Python to PATH**.
+2. Установите .NET 8 SDK с <https://dotnet.microsoft.com/download/dotnet/8.0>.
+3. Установите и запустите PostgreSQL 18 (см. следующий раздел).
+4. Откройте PowerShell в папке проекта и выполните:
 
-1. Распакуйте `BarberBooking-win-x64.zip` в папку без кириллицы в пути,
-   например `C:\BarberBooking`.
-2. Запустите `BarberBooking.exe`.
-3. Windows SmartScreen может показать предупреждение (файл не подписан платным
-   сертификатом): «Подробнее» → «Выполнить всё равно».
-4. Откроется публичная витрина клуба. Нажмите «ЗАПИСАТЬСЯ» → «Войти в клуб».
-5. Демонстрационные учётные записи:
+```powershell
+python run_windows.py
+```
+
+Скрипт проверит окружение, соберёт приложение (если нужно) и откроет окно
+BarberBooking. Можно запустить и `Запустить_Windows.bat` — он делает то же самое.
+
+Проверка без запуска:
+
+```powershell
+python run.py --check
+```
+
+Если PostgreSQL не отвечает, скрипт предупредит, но приложение откроется и покажет
+настройки подключения. Пароль пользователя `postgres` указывается там же.
+
+Демонстрационные учётные записи:
 
 | Роль | Логин | Пароль |
 |---|---|---|
@@ -123,9 +136,9 @@ SELECT * FROM v_appointments ORDER BY starts_at LIMIT 10;
 & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -U postgres -d barberbooking -c "SELECT count(*) FROM users;"
 ```
 
-## 6. Сборка из исходников
+## 6. Автономная сборка (необязательно)
 
-Установите .NET 8 SDK, затем в PowerShell из корня проекта:
+Если нужен `.exe` без Python, установите .NET 8 SDK и выполните:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
@@ -133,8 +146,10 @@ powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
 
 Результат:
 
-- `dist\windows\BarberBooking.exe` — приложение;
-- `dist\BarberBooking-win-x64.zip` — архив для передачи преподавателю.
+- `dist\windows\BarberBooking.exe` — автономное приложение;
+- `dist\BarberBooking-win-x64.zip` — архив.
+
+Для обычного запуска это не требуется: используйте `python run_windows.py`.
 
 Либо вручную:
 
@@ -182,14 +197,14 @@ powershell -ExecutionPolicy Bypass -File database\04_backup.ps1 `
 | `3D000` | базы нет | нажать «Подключиться» — приложение создаст её, либо запустить `00_init_database.ps1` |
 | `08001` / `08006` | служба не запущена | `Start-Service postgresql-x64-18` |
 | `42P01` | нет таблиц | выполнить `database\00_init_database.ps1` |
-| Окно не открывается | SmartScreen | «Подробнее» → «Выполнить всё равно» |
+| `python` не найден | Python не установлен или не в PATH | установить Python 3.9+ с «Add Python to PATH» |
 | Кракозябры в консоли | кодировка | `chcp 65001` или запуск из PowerShell 7 |
 
 ## 10. Отличия от macOS
 
 | macOS | Windows |
 |---|---|
-| `BarberBooking.app` | `BarberBooking.exe` |
+| `python3 run_macos.py` | `python run_windows.py` |
 | `Запустить.command` | `Запустить_Windows.bat` |
 | `~/Library/Application Support/BarberBooking` | `%APPDATA%\BarberBooking` |
 | `~/Documents/BarberBooking` | `%USERPROFILE%\Documents\BarberBooking` |

@@ -4,8 +4,9 @@
 клиентская база, роли администратора, менеджера и клиента, отчёты и экспорт в Excel.
 
 **Стек:** C# · .NET 8 · Avalonia UI 11.2.3 · PostgreSQL 18 · Npgsql · ClosedXML · SkiaSharp
-**Платформы:** macOS (Apple Silicon) и Windows 10/11 x64. Основная проверка —
-macOS 27.0.1 / arm64; для Windows подготовлена self-contained сборка `win-x64`.
+**Платформы:** macOS (Apple Silicon) и Windows 10/11 x64. Запуск — через
+Python-скрипты `run.py` / `run_macos.py` / `run_windows.py`; готовые `.app` и `.exe`
+для этого не нужны.
 
 ![Главный экран](docs/screenshots/02-admin-dashboard.png)
 
@@ -13,31 +14,46 @@ macOS 27.0.1 / arm64; для Windows подготовлена self-contained с�
 
 ## Быстрый старт
 
-1. Установите и запустите **PostgreSQL 18** (Postgres.app на macOS, установщик EDB на Windows).
-2. Соберите приложение — готовые `.app`/`.exe` не входят в репозиторий из-за размера:
+Нужны **Python 3.9+**, **.NET 8 SDK** и **PostgreSQL 18**. Готовых `.exe`/`.app`
+в репозитории нет: приложение запускается Python-скриптом из исходников.
 
 ```bash
-# macOS
-bash scripts/build-macos.sh
-open BarberBooking.app
+# macOS / Linux
+python3 run.py
 ```
 
 ```powershell
 # Windows
-powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
-.\dist\windows\BarberBooking.exe
+python run_windows.py
 ```
 
-При первом запуске приложение само создаст базу `barberbooking`, таблицы, ограничения
-и демонстрационные данные. Для готовой self-contained сборки .NET не требуется; для
-сборки из исходников нужен .NET 8 SDK.
+Скрипт сам проверяет окружение, при необходимости собирает проект и открывает окно
+BarberBooking. При первом запуске приложение создаёт базу `barberbooking`, таблицы
+и демонстрационные данные.
+
+Полезные команды:
+
+```bash
+python3 run.py --check      # проверить Python, .NET и PostgreSQL
+python3 run.py --build      # принудительно пересобрать
+python3 run.py --no-build   # запустить уже собранную DLL
+python3 run.py --debug      # Debug-сборка
+```
+
+Если PostgreSQL ещё не запущен, скрипт предупредит, но приложение всё равно откроется
+и покажет настройки подключения.
 
 ### Windows 10/11
 
-Сборка: `bash scripts/build-windows.sh` на macOS или `scripts\build-windows.ps1` на Windows.
-Результат — `dist/BarberBooking-win-x64.zip`; распакуйте и запустите `BarberBooking.exe`.
-При первом запуске укажите пользователя `postgres` и пароль PostgreSQL. Подробно —
-[`docs/13_Установка_Windows.md`](docs/13_Установка_Windows.md).
+Установите Python 3.9+ (с галочкой «Add Python to PATH»), .NET 8 SDK и PostgreSQL 18.
+Затем в папке проекта:
+
+```powershell
+python run_windows.py
+```
+
+Можно также запустить `Запустить_Windows.bat` — он вызывает тот же Python-скрипт.
+Подробная инструкция — [`docs/13_Установка_Windows.md`](docs/13_Установка_Windows.md).
 
 ### Демонстрационные учётные записи
 
@@ -109,8 +125,9 @@ powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
 - macOS 11+ (проверено на macOS 27, Apple Silicon) или Windows 10/11 x64.
 - PostgreSQL 18 на `localhost:5432`. macOS: Postgres.app, пользователь — учётная запись
   macOS. Windows: установщик EDB, пользователь `postgres` и пароль.
-- Для сборки из исходников: .NET 8 SDK (в проекте использован SDK 8.0.428).
-- Для работы готовых `BarberBooking.app` / `BarberBooking.exe` .NET не требуется.
+- Python 3.9+ — для запуска `run.py`.
+- .NET 8 SDK (в проекте использован SDK 8.0.428) — для сборки приложения.
+- PostgreSQL 18.
 
 ---
 
@@ -118,9 +135,11 @@ powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
 
 ```
 BarberBooking/
-├── BarberBooking.app/         создаётся сборкой, в репозиторий не входит
-├── Запустить.command          запуск .app на macOS
-├── Запустить_Windows.bat      запуск BarberBooking.exe на Windows
+├── run.py                     общий Python-лаунчер
+├── run_macos.py               запуск на macOS
+├── run_windows.py             запуск на Windows
+├── Запустить.command          двойной щелчок на macOS → run_macos.py
+├── Запустить_Windows.bat      двойной щелчок на Windows → run_windows.py
 ├── app/                       исходный код Avalonia UI
 │   ├── Configuration/         настройки подключения, пути, журнал
 │   ├── Data/                  Db, репозитории, инициализация БД
@@ -133,7 +152,7 @@ BarberBooking/
 ├── database/                  SQL-скрипты, схема, отчёты, резервное копирование
 ├── docs/                      документация практики, ER-диаграмма, скриншоты
 ├── packaging/                 Info.plist, иконки .icns/.ico
-├── scripts/                   сборка macOS/Windows и резервный запуск
+├── scripts/                   вспомогательные скрипты и сборка бинарников
 └── tests/                     28 интеграционных тестов (xUnit)
 ```
 
@@ -173,18 +192,16 @@ bash database/00_init_database.sh
 
 ---
 
-## Сборка и тесты
+## Запуск и тесты
 
 ```bash
-# собрать .app (self-contained, osx-arm64)
-bash scripts/build-macos.sh
-
-# запуск из исходников (нужен .NET 8 SDK)
-bash scripts/run-debug.sh
-
-# интеграционные тесты (отдельная база barberbooking_test)
+python3 run.py             # проверить окружение, собрать и запустить
+python3 run.py --check     # только проверка
 dotnet test tests/BarberBooking.Tests/BarberBooking.Tests.csproj
 ```
+
+Автономные `.app`/`.exe` можно собрать скриптами `scripts/build-macos.sh` и
+`scripts/build-windows.ps1`, но для запуска они не нужны.
 
 Результат тестов: **28 пройдено, 0 ошибок**.
 

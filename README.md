@@ -13,19 +13,30 @@ macOS 27.0.1 / arm64; для Windows подготовлена self-contained с�
 
 ## Быстрый старт
 
-1. Убедитесь, что запущен **Postgres.app** (PostgreSQL 18, порт 5432).
-2. Откройте **`BarberBooking.app`** двойным щелчком (или запустите `Запустить.command`).
+1. Установите и запустите **PostgreSQL 18** (Postgres.app на macOS, установщик EDB на Windows).
+2. Соберите приложение — готовые `.app`/`.exe` не входят в репозиторий из-за размера:
+
+```bash
+# macOS
+bash scripts/build-macos.sh
+open BarberBooking.app
+```
+
+```powershell
+# Windows
+powershell -ExecutionPolicy Bypass -File scripts\build-windows.ps1
+.\dist\windows\BarberBooking.exe
+```
 
 При первом запуске приложение само создаст базу `barberbooking`, таблицы, ограничения
-и демонстрационные данные. Терминал и установленный .NET для запуска готового `.app`
-не требуются — сборка self-contained.
+и демонстрационные данные. Для готовой self-contained сборки .NET не требуется; для
+сборки из исходников нужен .NET 8 SDK.
 
 ### Windows 10/11
 
-Готовая сборка: `dist/BarberBooking-win-x64.zip` (собирается командой
-`bash scripts/build-windows.sh` на macOS или `scripts\build-windows.ps1` на Windows).
-Распакуйте архив и запустите `BarberBooking.exe`; при первом запуске укажите
-пользователя `postgres` и пароль PostgreSQL. Подробно —
+Сборка: `bash scripts/build-windows.sh` на macOS или `scripts\build-windows.ps1` на Windows.
+Результат — `dist/BarberBooking-win-x64.zip`; распакуйте и запустите `BarberBooking.exe`.
+При первом запуске укажите пользователя `postgres` и пароль PostgreSQL. Подробно —
 [`docs/13_Установка_Windows.md`](docs/13_Установка_Windows.md).
 
 ### Демонстрационные учётные записи
@@ -107,7 +118,7 @@ macOS 27.0.1 / arm64; для Windows подготовлена self-contained с�
 
 ```
 BarberBooking/
-├── BarberBooking.app          готовое приложение для macOS
+├── BarberBooking.app/         создаётся сборкой, в репозиторий не входит
 ├── Запустить.command          запуск .app на macOS
 ├── Запустить_Windows.bat      запуск BarberBooking.exe на Windows
 ├── app/                       исходный код Avalonia UI

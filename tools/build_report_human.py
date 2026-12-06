@@ -2,7 +2,7 @@
 
 Запуск:
     /Users/gleb/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/bin/python3 \
-        tools/build_report_pm02.py
+        tools/build_report_human.py
 
 Требования программы: 18 тем, не менее 10–15 страниц А4, заголовки 14 pt
 полужирным, основной текст 12 pt, названия разделов по центру.

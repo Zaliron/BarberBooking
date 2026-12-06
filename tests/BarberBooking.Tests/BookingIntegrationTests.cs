@@ -467,4 +467,126 @@ VALUES (@c, @b, @s, @t, 60, 1000, 'Ожидает')",
         Assert.Equal("+7 900 123-45-67", updated.Phone);
         Assert.Equal("updated@example.com", updated.Email);
     }
+
+    // ---------------------------------------------------------------- импорт, макросы, мониторинг
+
+    [Fact]
+    public void ImportClients_ParsesValidRows_SkipsDuplicatesAndInvalidData()
+    {
+        var suffix = Guid.NewGuid().ToString("N")[..6];
+        var path = Path.Combine(Path.GetTempPath(), $"barberbooking_import_{suffix}.xlsx");
+
+        try
+        {
+            using (var workbook = new XLWorkbook())
+            {
+                var sheet = workbook.Worksheets.Add("Клиенты");
+                var headers = new[] { "ФИО", "Телефон", "Email", "Логин", "Пароль" };
+                for (var c = 0; c < headers.Length; c++) sheet.Cell(1, c + 1).Value = headers[c];
+
+                sheet.Cell(2, 1).Value = "Импорт Клиент Один";
+                sheet.Cell(2, 2).Value = "+7 900 111-22-33";
+                sheet.Cell(2, 3).Value = $"import1.{suffix}@example.ru";
+                sheet.Cell(2, 4).Value = $"import1.{suffix}";
+                sheet.Cell(2, 5).Value = "Import123!";
+
+                sheet.Cell(3, 1).Value = "Импорт Клиент Два";
+                sheet.Cell(3, 2).Value = "+7 900 222-33-44";
+                sheet.Cell(3, 3).Value = "";
+                sheet.Cell(3, 4).Value = $"import2.{suffix}";
+                sheet.Cell(3, 5).Value = "";
+
+                sheet.Cell(4, 1).Value = "Плохой Телефон";
+                sheet.Cell(4, 2).Value = "не телефон";
+                sheet.Cell(4, 3).Value = "";
+                sheet.Cell(4, 4).Value = $"import3.{suffix}";
+                sheet.Cell(4, 5).Value = "Import123!";
+
+                sheet.Cell(5, 1).Value = "Дубликат Логина";
+                sheet.Cell(5, 2).Value = "+7 900 333-44-55";
+                sheet.Cell(5, 3).Value = "";
+                sheet.Cell(5, 4).Value = "admin";
+                sheet.Cell(5, 5).Value = "Import123!";
+
+                workbook.SaveAs(path);
+            }
+
+            var preview = ImportService.Preview(path);
+            Assert.Equal(4, preview.Total);
+            Assert.Equal(2, preview.Valid);
+            Assert.Equal(2, preview.Invalid);
+
+            var result = ImportService.Import(preview, Admin);
+            Assert.Equal(2, result.Imported);
+            Assert.Equal(2, result.Skipped);
+
+            var first = preview.Rows.Single(r => r.Login == $"import1.{suffix}");
+            var second = preview.Rows.Single(r => r.Login == $"import2.{suffix}");
+            Assert.NotNull(UserRepository.Authenticate(first.Login, first.Password, out _));
+            Assert.NotNull(UserRepository.Authenticate(second.Login, second.Password, out _));
+
+            foreach (var row in new[] { first, second })
+                Db.Execute("DELETE FROM users WHERE login = @login", Db.Text("@login", row.Login));
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void ImportTemplate_HasRequiredHeaders()
+    {
+        var path = Path.Combine(Path.GetTempPath(), $"barberbooking_template_{Guid.NewGuid():N}.xlsx");
+        try
+        {
+            ImportService.CreateTemplate(path);
+            using var workbook = new XLWorkbook(path);
+            var sheet = workbook.Worksheet(1);
+            Assert.Equal("ФИО", sheet.Cell(1, 1).GetString());
+            Assert.Equal("Телефон", sheet.Cell(1, 2).GetString());
+            Assert.Equal("Email", sheet.Cell(1, 3).GetString());
+            Assert.Equal("Логин", sheet.Cell(1, 4).GetString());
+            Assert.Equal("Пароль", sheet.Cell(1, 5).GetString());
+        }
+        finally
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+    }
+
+    [Fact]
+    public void Macros_ConfirmPending_ClosePast_AndWriteLog()
+    {
+        var admin = Admin;
+
+        var affected = MacroRepository.Run(admin, "confirm_pending", null);
+        Assert.True(affected >= 0);
+        Assert.Equal(0, Convert.ToInt64(Db.Scalar(
+            "SELECT count(*) FROM appointments WHERE status = 'Ожидает' AND starts_at >= localtimestamp(0)")));
+
+        var closed = MacroRepository.Run(admin, "close_past", null);
+        Assert.True(closed >= 0);
+
+        var log = MacroRepository.GetLog(10);
+        Assert.Contains(log, item => item.Code == "confirm_pending");
+        Assert.Contains(log, item => item.Code == "close_past");
+    }
+
+    [Fact]
+    public void Monitoring_ReportsServerSessionsAndTableSizes()
+    {
+        var info = MonitoringRepository.GetServerInfo();
+        Assert.Contains("PostgreSQL", info.Version);
+        Assert.Equal(DatabaseFixture.TestDatabase, info.Database);
+        Assert.True(info.MaxConnections > 0);
+        Assert.True(info.Connections > 0);
+
+        var sessions = MonitoringRepository.GetSessions();
+        Assert.NotEmpty(sessions);
+
+        var tables = MonitoringRepository.GetTableStats();
+        Assert.Contains(tables, t => t.TableName == "users");
+        Assert.Contains(tables, t => t.TableName == "appointments");
+    }
 }

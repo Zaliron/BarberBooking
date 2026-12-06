@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.ImportView">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Classes="card" Padding="18" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="6">
+          <TextBlock Classes="h2" Text="Импорт клиентов из Excel или CSV" />
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Первая строка — заголовки: ФИО, Телефон, Email, Логин, Пароль. Обязательны ФИО и логин; пароль можно не указывать — он будет сгенерирован." />
+          <TextBox x:Name="FileBox" IsReadOnly="True" Margin="0,6,0,0"
+                   Watermark="Файл не выбран" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
+                    VerticalAlignment="Center" Margin="16,0,0,0">
+          <Button Content="Выбрать файл" Click="OnChooseFileClick" />
+          <Button Classes="secondary" Content="Шаблон Excel" Click="OnTemplateClick" />
+          <Button x:Name="ImportButton" Content="Импортировать" IsEnabled="False"
+                  Click="OnImportClick" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="1" Classes="card" Padding="16,12" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock x:Name="SummaryText" Classes="muted" VerticalAlignment="Center"
+                   Text="Выберите файл, чтобы увидеть предпросмотр." />
+        <TextBlock x:Name="ResultText" Grid.Column="1" FontSize="12" MaxWidth="620"
+                   TextWrapping="Wrap" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Border Grid.Row="2" Classes="card" Padding="0" ClipToBounds="True">
+      <DataGrid x:Name="PreviewGrid" AutoGenerateColumns="False" IsReadOnly="True"
+                SelectionMode="Single">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Стр." Binding="{Binding RowNumber}" Width="58" />
+          <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+          <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="150" />
+          <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="1.6*" />
+          <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="130" />
+          <DataGridTextColumn Header="Пароль" Binding="{Binding Password}" Width="120" />
+          <DataGridTemplateColumn Header="Статус" Width="100">
+            <DataGridTemplateColumn.CellTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding StatusText}" FontSize="12"
+                           Foreground="{Binding IsValid, Converter={StaticResource ActiveFg}}" />
+              </DataTemplate>
+            </DataGridTemplateColumn.CellTemplate>
+          </DataGridTemplateColumn>
+          <DataGridTextColumn Header="Ошибка" Binding="{Binding ErrorText}" Width="2.2*" />
+        </DataGrid.Columns>
+      </DataGrid>
+    </Border>
+
+    <TextBlock Grid.Row="3" Classes="muted" Margin="2,10,0,0" TextWrapping="Wrap"
+               Text="Импорт выполняется параметризованными запросами. Строки с ошибками пропускаются, корректные — добавляются как активные клиенты." />
+  </Grid>
+</UserControl>

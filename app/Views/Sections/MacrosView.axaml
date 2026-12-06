@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.MacrosView">
+  <Grid RowDefinitions="Auto,Auto,*,Auto">
+    <Border Classes="card" Padding="16,14" Margin="0,0,0,12">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="3">
+          <TextBlock Classes="h2" Text="Макросы базы данных" />
+          <TextBlock Classes="muted" TextWrapping="Wrap"
+                     Text="Серверные функции PostgreSQL выполняют последовательность операций за один вызов. Каждый запуск фиксируется в журнале macro_log." />
+        </StackPanel>
+        <TextBlock x:Name="UpdatedText" Grid.Column="1" Classes="muted" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,*,*" Margin="0,0,0,12">
+      <Border Classes="card" Margin="0,0,8,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBlock Classes="h2" Text="Подтвердить ожидающие" TextWrapping="Wrap" />
+          <TextBlock Grid.Row="1" Classes="muted" TextWrapping="Wrap" Margin="0,6,0,10"
+                     Text="Переводит все будущие записи «Ожидает» в «Подтверждена». Клиенты не должны ждать ручного подтверждения." />
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="PendingText" Classes="gold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="small" Content="Выполнить"
+                    Tag="confirm_pending" Click="OnRunClick" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Classes="card" Margin="8,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBlock Classes="h2" Text="Закрыть прошедшие" TextWrapping="Wrap" />
+          <TextBlock Grid.Row="1" Classes="muted" TextWrapping="Wrap" Margin="0,6,0,10"
+                     Text="Проставляет «Выполнена» подтверждённым визитам, время которых уже закончилось. Закрывает рабочий день." />
+          <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+            <TextBlock x:Name="PastText" Classes="gold" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="small" Content="Выполнить"
+                    Tag="close_past" Click="OnRunClick" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="2" Classes="card" Margin="8,0,0,0">
+        <Grid RowDefinitions="Auto,*,Auto">
+          <TextBlock Classes="h2" Text="Индексация цен" TextWrapping="Wrap" />
+          <TextBlock Grid.Row="1" Classes="muted" TextWrapping="Wrap" Margin="0,6,0,10"
+                     Text="Увеличивает цены активных услуг на процент. Стоимость уже созданных записей не меняется." />
+          <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto">
+            <TextBox x:Name="PercentBox" Width="76" Text="5" FontSize="13" />
+            <TextBlock Grid.Column="1" Classes="muted" Text="%" VerticalAlignment="Center"
+                       Margin="6,0,0,0" />
+            <Button Grid.Column="2" Classes="small" Content="Выполнить"
+                    Tag="index_prices" Click="OnRunClick" />
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="2" Classes="card" Padding="0" ClipToBounds="True">
+      <Grid RowDefinitions="Auto,*">
+        <Border Padding="18,12" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Classes="h3" Text="Журнал выполнения" />
+              <TextBlock x:Name="LogCountText" Classes="muted" VerticalAlignment="Center" />
+            </StackPanel>
+            <Button Grid.Column="1" Classes="ghost small" Content="Обновить" Click="OnRefreshClick" />
+          </Grid>
+        </Border>
+        <DataGrid x:Name="LogGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Время" Binding="{Binding ExecutedText}" Width="150" />
+            <DataGridTextColumn Header="Макрос" Binding="{Binding Title}" Width="2.2*" />
+            <DataGridTextColumn Header="Параметры" Binding="{Binding Params}" Width="150" />
+            <DataGridTextColumn Header="Изменено" Binding="{Binding Affected}" Width="100" />
+            <DataGridTextColumn Header="Пользователь" Binding="{Binding Actor}" Width="130" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </Border>
+
+    <TextBlock Grid.Row="3" Classes="muted" Margin="2,10,0,0"
+               Text="SQL: SELECT bb_macro_confirm_pending(); SELECT bb_macro_close_past(); SELECT bb_macro_index_prices(5);" />
+  </Grid>
+</UserControl>

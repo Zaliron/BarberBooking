@@ -71,6 +71,18 @@ public partial class ShellView : UserControl
             _sections["users"] = new Section(
                 "Пользователи", "Учётные записи и права доступа",
                 () => new UsersView(this));
+
+            _sections["import"] = new Section(
+                "Импорт клиентов", "Загрузка данных из Excel или CSV",
+                () => new ImportView(this));
+
+            _sections["macros"] = new Section(
+                "Макросы", "Автоматизированные операции с базой данных",
+                () => new MacrosView(this));
+
+            _sections["monitoring"] = new Section(
+                "Мониторинг", "Состояние PostgreSQL и активные сессии",
+                () => new MonitoringView(this));
         }
 
         _sections["profile"] = new Section(
@@ -94,6 +106,13 @@ public partial class ShellView : UserControl
 
         if (CurrentUser.IsAdmin)
             items.Add(("users", "Пользователи"));
+
+        if (CurrentUser.IsAdmin)
+        {
+            items.Add(("import", "Импорт клиентов"));
+            items.Add(("macros", "Макросы"));
+            items.Add(("monitoring", "Мониторинг"));
+        }
 
         items.Add(("profile", "Профиль"));
 

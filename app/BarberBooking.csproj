@@ -33,6 +33,7 @@
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Include="../database/01_create.sql" LogicalName="BarberBooking.Sql.01_create.sql" />
     <EmbeddedResource Include="../database/02_seed.sql" LogicalName="BarberBooking.Sql.02_seed.sql" />
+    <EmbeddedResource Include="../database/07_macros.sql" LogicalName="BarberBooking.Sql.07_macros.sql" />
   </ItemGroup>
 
 </Project>

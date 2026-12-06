@@ -44,6 +44,14 @@ echo "→ Загрузка демонстрационных данных (02_see
 psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 \
      -f "$SCRIPT_DIR/02_seed.sql"
 
+echo "→ Создание макросов (07_macros.sql) …"
+psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 \
+     -f "$SCRIPT_DIR/07_macros.sql" >/dev/null
+
+echo "→ Настройка ролей доступа (08_roles.sql) …"
+psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -v ON_ERROR_STOP=1 \
+     -f "$SCRIPT_DIR/08_roles.sql" >/dev/null
+
 echo
 echo "Готово. База '$DB_NAME' настроена."
 psql -h "$DB_HOST" -p "$DB_PORT" -U "$DB_USER" -d "$DB_NAME" -c \

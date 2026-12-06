@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BarberBooking.Views.Sections.MonitoringView">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="*,*,*,*" Margin="0,0,0,12">
+      <Border Classes="statCard" Margin="0,0,8,0">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="statLabel" Text="СЕРВЕР" />
+          <TextBlock x:Name="VersionText" FontSize="19" FontWeight="SemiBold"
+                     TextTrimming="CharacterEllipsis" />
+          <TextBlock x:Name="DatabaseText" Classes="muted" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="statCard" Margin="8,0">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="statLabel" Text="СОЕДИНЕНИЯ" />
+          <TextBlock x:Name="ConnectionsText" Classes="statValue" Text="—" />
+          <TextBlock x:Name="ConnectionsSubText" Classes="muted" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Classes="statCard" Margin="8,0">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="statLabel" Text="КЭШ ЧТЕНИЯ" />
+          <TextBlock x:Name="CacheText" Classes="statValue" Text="—" />
+          <TextBlock x:Name="CacheSubText" Classes="muted" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="3" Classes="statCard" Margin="8,0,0,0">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="statLabel" Text="ВРЕМЯ РАБОТЫ" />
+          <TextBlock x:Name="UptimeText" FontSize="22" FontWeight="SemiBold" />
+          <TextBlock x:Name="UptimeSubText" Classes="muted" />
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="1" ColumnDefinitions="1.55*,*">
+      <Border Classes="card" Padding="0" Margin="0,0,8,0" ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*">
+          <Border Padding="18,12" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+            <TextBlock Classes="h3" Text="Активные сессии (pg_stat_activity)" />
+          </Border>
+          <DataGrid x:Name="SessionsGrid" Grid.Row="1" AutoGenerateColumns="False"
+                    IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="PID" Binding="{Binding Pid}" Width="62" />
+              <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="104" />
+              <DataGridTextColumn Header="Приложение" Binding="{Binding Application}" Width="112" />
+              <DataGridTextColumn Header="Состояние" Binding="{Binding State}" Width="92" />
+              <DataGridTextColumn Header="Длительность" Binding="{Binding DurationText}" Width="96" />
+              <DataGridTextColumn Header="Запрос" Binding="{Binding Query}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+
+      <Border Grid.Column="1" Classes="card" Padding="0" Margin="8,0,0,0" ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*">
+          <Border Padding="18,12" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+            <TextBlock Classes="h3" Text="Размеры таблиц" />
+          </Border>
+          <DataGrid x:Name="TablesGrid" Grid.Row="1" AutoGenerateColumns="False"
+                    IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Таблица" Binding="{Binding TableName}" Width="1.4*" />
+              <DataGridTextColumn Header="Строк" Binding="{Binding Rows}" Width="74" />
+              <DataGridTextColumn Header="Всего" Binding="{Binding TotalSize}" Width="82" />
+              <DataGridTextColumn Header="Индексы" Binding="{Binding IndexSize}" Width="82" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+      <TextBlock x:Name="FooterText" Classes="muted" VerticalAlignment="Center" />
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+        <CheckBox x:Name="AutoRefreshCheck" Content="Автообновление 5 с"
+                  VerticalAlignment="Center" Click="OnAutoRefreshClick" />
+        <Button Classes="secondary small" Content="Обновить" Click="OnRefreshClick" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

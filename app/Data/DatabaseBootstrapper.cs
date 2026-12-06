@@ -70,9 +70,11 @@ public static class DatabaseBootstrapper
                 {
                     Logger.Info("Таблицы найдены, но данных нет — загружаем демонстрационные данные.");
                     RunScript("BarberBooking.Sql.02_seed.sql");
+                    EnsureMacros();
                     return new Result(false, false, true);
                 }
 
+                EnsureMacros();
                 return new Result(false, false, false);
             }
         }
@@ -80,7 +82,14 @@ public static class DatabaseBootstrapper
         Logger.Info("Схема не найдена — создаём таблицы и загружаем демонстрационные данные.");
         RunScript("BarberBooking.Sql.01_create.sql");
         RunScript("BarberBooking.Sql.02_seed.sql");
+        EnsureMacros();
         return new Result(false, true, true);
+    }
+
+    /// <summary>Серверные макросы создаются идемпотентно при каждом запуске.</summary>
+    private static void EnsureMacros()
+    {
+        RunScript("BarberBooking.Sql.07_macros.sql");
     }
 
     private static void CreateDatabase(DatabaseConfig config)

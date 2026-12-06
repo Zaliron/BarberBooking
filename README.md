@@ -95,7 +95,7 @@ BarberBooking_macOS/
 ├── docs/                      документация практики, ER-диаграмма, скриншоты
 ├── packaging/                 Info.plist и иконка .app
 ├── scripts/                   сборка .app и резервный запуск
-└── tests/                     21 интеграционный тест (xUnit)
+└── tests/                     24 интеграционных теста (xUnit)
 ```
 
 ---
